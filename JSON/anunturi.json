@@ -85,6 +85,42 @@
         "Traseul 444 va  circula doar până la Bariera București."
       ],
       "infoRed": ["În funcție de dispozițiile Poliției Rutiere, atât intervalul orar cât și rutele ocolitoare specificate pot fi modificate."]
+    },
+    { "titluAnunt": "Anunț program de circulație 30 noiembrie și 1 decembrie 2026",
+      "dataAnunt": "26.11.2026",
+      "idAnunt": "0000006",
+      "TraseeAfectate": [],
+      "perioada": "30.11.2026 - 01.12.2026",
+      "textAnunt": "Având în vedere că zilele de 30.11.2026 și  01.12.2026 sunt declarate zile libere la nivel național, transportul regulat urban din municipiul Ploiești se va asigura conform programului de zi de duminică.",
+      "infoYellow": [""],
+      "infoRed": [""]
+    },
+    { "titluAnunt": "Anunț program de circulație traseele 310 si 311 – 30 noiembrie și 1 decembrie 2026",
+      "dataAnunt": "26.11.2026",
+      "idAnunt": "0000007",
+      "TraseeAfectate": ["310", "311"],
+      "perioada": "30.11.2026 - 01.12.2026",
+      "textAnunt": "Având în vedere că zilele de 30.11.2026 și 01.12.2026 sunt declarate zile libere la nivel național, transportul regulat local pe traseele 310 și 311, între Municipiul Ploiești și comuna Ariceștii Rahtivani, operate de către T.C.E. S.A. Ploiești, se va asigura conform programului de zi de duminică."
+    },
+    { "titluAnunt": "ANUNȚ deviere trasee 01 Decembrie 2026",
+      "dataAnunt": "27.11.2026",
+      "idAnunt": "0000008",
+      "TraseeAfectate": ["1", "2", "30", "32", "44", "202", "401", "444", "445"],
+      "segmenteAfectate": "BULEVARDUL INDEPENDENTEI (intre statuia Radu Stanian si giratoriul din fata Garii de Sud",
+      "perioada": "01.12.2026 ora 08:00 - 14:00",
+      "textAnunt": "Pe  data de 1 decembrie  2026,  în intervalul  08:00 – 14:00, au  loc  manifestarile prilejuite de sărbătorirea  “Zilei  Naționale a  României”, fapt pentru care se închide circulația rutieră pe Bulevardul Independenței de la statuia Radu Stanian până în zona Monumentului Vânătorilor (Gara Sud), inclusiv sensul giratoriu.<br><br>Astfel, traseele cu parcurs în zonă vor folosi rute ocolitoare: pe str. Bobâlna, la sensul spre Sud (unde se vor efectua stațiile Pelican și Liceul de Muzică) și pe str. Democrației la sensul de deplasare dinspre Sud spre Centru (unde se vor efectua stațiile 13 Decembrie, Covurlui și Muzeul de Istorie).",
+      "infoYellow": [
+        "Traseul 2: la sensul Gara Vest-Prahova Value Centre se va circula pe str. Bobâlna, unde se vor efectua stațiile Pelican si Liceul de Muzică. La sensul Prahova Value Centre – Gara Vest, nu se va mai intra la Gara Sud și se va circula direct pe str. Democrației. După stația Pleiades, urmatoarea stație va fi 13 Decembrie din str. Democrației, apoi Covurlui si Muzeul de Istorie. Călătorii din zona Gara de Sud care doresc să ajungă în zona Centru / Vest vor folosi stația Gara Sud (din fata gării).  În acest scop călătorii răman în autobuzul care intră la Prahova Value Centre și apoi continuă circulația pe str. Democrației.",
+        "La traseele 1 și 30, la sensul spre Centru, autobuzele nu vor mai intra la Gara Sud; după stația Rulmenți Grei, urmatoarea stație va fi 13 Decembrie/Democrației.",
+        "Traseul 32, la sensul spre Centru: autobuzele nu vor mai intra la Gara Sud; după stația Pleiades, urmatoarea stație va fi 13 Decembrie/Democrației. ",
+        "Traseul 401, la sensul spre Centru, autobuzele nu vor mai intra la Gara Sud; după stația Pleiades, urmatoarea stație va fi 13 Decembrie/Democrației.  Nici la sensul spre Hipodrom nu va mai intra la Gara Sud ci din str. Democrației se va intra direct la Prahova Value Centre, iar urmatoarea stație va fi Rulmenți Grei.",
+        "Traseele 444 și 445 vor avea capăt de linie la Bariera București.",
+        "Traseele troleibuzelor 44 și 202 vor fi scurtate la Hale Coreco, iar legatura între Centru și Gara de Sud se va face cu celelalte trasee de autobuz cu parcurs comun între Galeriile Comerciale și Gara Sud, respectiv între Gara Sud și Hale Coreco."
+      ],
+      "infoRed": [
+        "Precizăm că biletele validate în troleibuze vor fi valabile și în autobuzele care circulă între Centru și Gara Sud, în perioada de scurtare a rutei liniilor de troleibuz 44 si 202. La fel, biletele folosite în autobuz pe zona Gara Sud - Centru își mențin valabilitatea și în troleibuzele care circulă spre Malu Roșu, respectiv Pod Înalt.",
+        "În funcție de dispozițiile Poliției Rutiere, atât intervalul orar cât și rutele ocolitoare specificate mai sus pot fi modificate conform necesităților identificate."
+      ]
     }
   ]
 }
