@@ -34,17 +34,17 @@
     Planifică o rută în Ploiești
   </h1>
 
-  <div class="card display_flex width_fitcontent height_fitcontent justSelf_center flexDir_col gap_2">
-    <div class="gap_2 display_flex flexDir_row_r">
+  <div class="card display_flex width_fitcontent height_fitcontent justSelf_center flex_col gap_2">
+    <div class="gap_2 display_flex flex_row_r">
       <div class="display_flex alignSelf_center justSelf_center">Planifica o ruta</div>
-      <div class="display_flex flexDir_col gap_2">
+      <div class="display_flex flex_col gap_2">
         <input id="RPfrom" data-routesid="" placeholder="Origine" class="inp display_flex justify_center align_center">
       </div>
       <!--
       <div class="text_center">|</div>
       <div class="text_center">v</div>
       -->
-      <div class="display_flex flexDir_col gap_2">
+      <div class="display_flex flex_col gap_2">
         <input id="RPto" data-routesid="" placeholder="Destinatie" class="inp display_flex justify_center align_center">
       </div>
       <div class="mb_3"></div>
@@ -53,21 +53,21 @@
         Fiecare din optiunile de mai jos sunt optionale si pot fi lasate necompletate daca se doreste
       </div>
       -->
-      <div class="display_flex flexDir_row align_center justify_spacebetween">
+      <div class="display_flex flex_row align_center justify_spacebetween">
         Data:
         <input id=RPdate type="date" class="inp display_flex text_center width_fitcontent">
       </div>
-      <div class="display_flex flexDir_row align_center justify_spacebetween">
+      <div class="display_flex flex_row align_center justify_spacebetween">
         Ora plecare:
         <input id=RPHfrom type="time" class="inp display_flex text_center width_fitcontent">
       </div>
-      <div class="display_flex flexDir_row align_center justify_spacebetween">
+      <div class="display_flex flex_row align_center justify_spacebetween">
         Ora sosire:
         <input id=RPHto type="time" class="inp display_flex text_center width_fitcontent">
       </div>
     </div>
     <div class="mb_3"></div>
-    <div class="display_flex flexDir_row justify_spaceevenly">
+    <div class="display_flex flex_row justify_spaceevenly">
       <a id="searchGo" onclick="routeGo()" class="inp abtnlink anutHint display_flex width_fitcontent height_fitcontent alignSelf_center">Cauta</a>
     </div>
   </div>
@@ -104,7 +104,7 @@
           }
           let routeStopSearchResultsDIV = document.createElement('div');
           routeStopSearchResultsDIV.id = 'routeStopSearchResults';
-          routeStopSearchResultsDIV.className = 'display_flex gap_1 flexDir_col justSelf_center alignSelf_center';
+          routeStopSearchResultsDIV.className = 'display_flex gap_1 flex_col justSelf_center alignSelf_center';
           // routeStopSearchResultsDIV.innerHTML = 'test';
           inputElement.after(routeStopSearchResultsDIV)
   

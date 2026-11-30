@@ -20,13 +20,13 @@
   <div id=menu></div>
   -->
 
-  <div class="contentwrap display_flex flexDir_row justSelf_center justify_center gap_5 gap_r_5">
-    <div class="display_flex flexDir_col align_center" id=TrOptions>
+  <div class="contentwrap display_flex flex_row justSelf_center justify_center gap_5 gap_r_5">
+    <div class="display_flex flex_col align_center" id=TrOptions>
       <div class="trtitle display_flex justSelf_center">
         <div class="nr display_flex justify_center alignSelf_center align_center">
           <div id="nrtraseu"></div>
         </div>
-        <h1 style="margin: 0; font-size: inherit;" class="trtext display_flex flexDir_col justify_center">
+        <h1 style="margin: 0; font-size: inherit;" class="trtext display_flex flex_col justify_center">
           <div id=origine></div>
           <div id=destinatie></div>
         </h1>
@@ -39,12 +39,12 @@
       <div class="mb_3"></div>
       <div style="text-align: center;" class="display_flex traseeInfo mb_2 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
       <div class="mb_3"></div>
-      <div style="overflow-y: visible;" class="card display_flex width_fitcontent height_fitcontent flexDir_row justSelf_center gap_2">
-        <div class="gap_1 gap_r_2 display_flex flexDir_col align_center">
-          <div class="topbut width_fitcontent height_fitcontent adropd align_center gap_1 gap_r_2 display_flex flexDir_row justSelf_center">
+      <div style="overflow-y: visible;" class="card display_flex width_fitcontent height_fitcontent flex_row justSelf_center gap_2">
+        <div class="gap_1 gap_r_2 display_flex flex_col align_center">
+          <div class="topbut width_fitcontent height_fitcontent adropd align_center gap_1 gap_r_2 display_flex flex_row justSelf_center">
             <span id="nrtraseu"></span>
             <span class="chevron">⌄</span>
-            <div class="floatmenu display_flex flexDir_col width_fitcontent hidden" id="ListaVariants"></div>
+            <div class="floatmenu display_flex flex_col width_fitcontent hidden" id="ListaVariants"></div>
           </div>
           <!--
           <div class="topbut width_fitcontent height_fitcontent adropd align_center">
@@ -52,8 +52,8 @@
           </div>
           -->
         </div>
-        <div class="gap_2 gap_r_2 display_flex flexDir_col align_center">
-          <div class="gap_2 gap_r_2 display_flex flexDir_row justSelf_center">
+        <div class="gap_2 gap_r_2 display_flex flex_col align_center">
+          <div class="gap_2 gap_r_2 display_flex flex_row justSelf_center">
             <a id=Tbut class="btnlink display_flex align_center btn_DIR justify_center" onclick="directie(this, 'T')">
               Tur
             </a>
@@ -61,7 +61,7 @@
               Retur
             </a>
           </div>
-          <div class="gap_2 gap_r_2 display_flex flexDir_row justSelf_center">
+          <div class="gap_2 gap_r_2 display_flex flex_row justSelf_center">
             <a class="btnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'LV')" id=LVbut>
               Luni-Vineri
             </a>
@@ -78,17 +78,17 @@
         </div>
       </div>
     </div>
-    <div class="display_flex flexDir_col gap_5">
-      <div id="liveETAdiv" class="card display_flex flexDir_col gap_3">
+    <div class="display_flex flex_col gap_5">
+      <div id="liveETAdiv" class="card display_flex flex_col gap_3">
         <div style="padding: 0 !important" class="anuntHint display_flex alignSelf_center width_fitcontent">Urmatoarele plecari din statia selectata:</div>
-        <div class="display_flex flexDir_row" id=liveETA style="justify-content: space-around;"></div>
+        <div class="display_flex flex_row" id=liveETA style="justify-content: space-around;"></div>
       </div>
-      <div class="card display_flex width_fitcontent height_fitcontent gap_1 gap_r_2 flexDir_row justSelf_center">
-        <div class="noscrollbar display_flex flexDir_col justify_center" id=statii></div>
-        <div class="gap_1 gap_r_2 display_flex flexDir_col align_center" id=tabelintfull>
+      <div class="card display_flex width_fitcontent height_fitcontent gap_1 gap_r_2 flex_row justSelf_center">
+        <div class="noscrollbar display_flex flex_col justify_center" id=statii></div>
+        <div class="gap_1 gap_r_2 display_flex flex_col align_center" id=tabelintfull>
           <div class="tabelrow display_flex height_fitcontent">
-            <div class="tabcell display_flex flexDir_row align_center cellOra">ORA</div>
-            <div class="tabcell display_flex flexDir_row align_center cellMin">MINUTUL</div>
+            <div class="tabcell display_flex flex_row align_center cellOra">ORA</div>
+            <div class="tabcell display_flex flex_row align_center cellMin">MINUTUL</div>
           </div>
           <div id=tabelint></div>
         </div>
@@ -294,9 +294,9 @@
             oraGasita = `${String(oraInt).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 
             if (totalMinCursa - totalMinNow === 0) {
-              liveETAbox.innerHTML += `<div class="display_flex justify_center flexDir_col"><div class="ETAtop display_flex justify_center"><strong>acum</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
+              liveETAbox.innerHTML += `<div class="display_flex justify_center flex_col"><div class="ETAtop display_flex justify_center"><strong>acum</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
             } else {
-              liveETAbox.innerHTML += `<div class="display_flex justify_center flexDir_col"><div class="ETAtop display_flex justify_center"><strong>${totalMinCursa - totalMinNow} min</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
+              liveETAbox.innerHTML += `<div class="display_flex justify_center flex_col"><div class="ETAtop display_flex justify_center"><strong>${totalMinCursa - totalMinNow} min</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
             }
             counterShow = counterShow + 1;
             if (counterShow == 3) break;
@@ -404,8 +404,8 @@
           .join(' ');
         tabelinterv.innerHTML += `
         <div class="tabelrow display_flex height_fitcontent">
-          <div class="tabcell display_flex flexDir_row align_center cellOra">${oratext}</div>
-          <div class="tabcell display_flex flexDir_row align_center cellMin">${mintext}</div>
+          <div class="tabcell display_flex flex_row align_center cellOra">${oratext}</div>
+          <div class="tabcell display_flex flex_row align_center cellMin">${mintext}</div>
         </div>
         `;
       }

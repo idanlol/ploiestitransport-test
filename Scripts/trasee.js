@@ -1,7 +1,7 @@
 /*
 
 <div class="mb_10"></div>
-    <div class="card display_flex flexDir_col">
+    <div class="card display_flex flex_col">
       <div>
         <div class="display_flex align_center">
           <div class="abtnlink-nr statie_nr display_flex justify_center align_center">
@@ -10,7 +10,7 @@
           <div><strong>HALE CATEDRALA</strong></div>
         </div>
       </div>
-      <div class="display_flex flexDir_row" id=liveETA style="justify-content: space-around;"></div>
+      <div class="display_flex flex_row" id=liveETA style="justify-content: space-around;"></div>
     </div>
     
     
@@ -206,9 +206,9 @@ function statiiGen() {
             oraGasita = `${String(oraInt).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 
             if (totalMinCursa - totalMinNow === 0) {
-              liveETAbox.innerHTML += `<div class="display_flex justify_center flexDir_col"><div class="ETAtop display_flex justify_center"><strong>acum</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
+              liveETAbox.innerHTML += `<div class="display_flex justify_center flex_col"><div class="ETAtop display_flex justify_center"><strong>acum</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
             } else {
-              liveETAbox.innerHTML += `<div class="display_flex justify_center flexDir_col"><div class="ETAtop display_flex justify_center"><strong>${totalMinCursa - totalMinNow} min</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
+              liveETAbox.innerHTML += `<div class="display_flex justify_center flex_col"><div class="ETAtop display_flex justify_center"><strong>${totalMinCursa - totalMinNow} min</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
             }
             counterShow = counterShow + 1;
             if (counterShow === 3) break;

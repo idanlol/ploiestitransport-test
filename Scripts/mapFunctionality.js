@@ -66,27 +66,51 @@ const markersCluster = L.markerClusterGroup({
   }
 });
 
+let obisDIR, obisTR;
 fetch('./JSON/trasee.json')
   .then(response => response.json())
   .then(data => {
-    data.IDs.forEach(i => {
-      if (!i.coord) return;
-      const ruteInStatie = searchForTrasee(i.stopId, data);
-      const listaTraseeStr = [...new Set(ruteInStatie.map(r => r.NrTraseu))].join(', ');
-      const latlong = i.coord.split(',').map(c => parseFloat(c.trim()));
-      const stopCircle = L.circleMarker(latlong, {
-        radius: 9,          // Dimensiunea cercului (raza în pixeli)
-        fillColor: "var(--map-fill)", // Culoarea din interior (ex: roșu)
-        color: "var(--map-border-small)",     // Culoarea bordurii (ex: alb)
-        weight: 1,          // Grosimea bordurii în pixeli
-        opacity: 1,         // Opacitatea bordurii
-        fillOpacity: 0.85,    // Opacitatea umplerii
-        className: 'map_circle_small'
-      })// .addTo(map)
-        .bindPopup(`<b>${i.nume}</b><br>Trasee: ${listaTraseeStr || 'Niciun traseu'}<br> <a href="./statie.html?sID=${i.stopId}">Vezi plecari din statie</a>`);
-      markersCluster.addLayer(stopCircle);
-    });
-    map.addLayer(markersCluster);
+    // obisDIRval = (!obisDIR) ? "" : obisDIR;
+    if (!obisDIR) {
+      data.IDs.forEach(i => {
+        if (!i.coord) return;
+        const ruteInStatie = searchForTrasee(i.stopId, data);
+        const listaTraseeStr = [...new Set(ruteInStatie.map(r => r.NrTraseu))].join(', ');
+        const latlong = i.coord.split(',').map(c => parseFloat(c.trim()));
+        const stopCircle = L.circleMarker(latlong, {
+          radius: 9,          // Dimensiunea cercului (raza în pixeli)
+          fillColor: "var(--map-fill)", // Culoarea din interior (ex: roșu)
+          color: "var(--map-border-small)",     // Culoarea bordurii (ex: alb)
+          weight: 1,          // Grosimea bordurii în pixeli
+          opacity: 1,         // Opacitatea bordurii
+          fillOpacity: 0.85,    // Opacitatea umplerii
+          className: 'map_circle_small'
+        })//.addTo(map)
+          .bindPopup(`<b>${i.nume}</b><br>Trasee: ${listaTraseeStr || 'Niciun traseu'}<br> <a href="./statie.html?sID=${i.stopId}">Vezi plecari din statie</a>`);
+        markersCluster.addLayer(stopCircle);
+      });
+      map.addLayer(markersCluster);
+    } else {
+      let obisDIRval = (obisDIR == "T") ? "StatiiTur" : "StatiiRetur";
+      console.log(data[obisTR][obisDIRval])
+      data[obisTR][obisDIRval].forEach(i => {
+        if (!i.stopId) return;
+        const ruteInStatie = searchForTrasee(i.stopId, data);
+        const listaTraseeStr = [...new Set(ruteInStatie.map(r => r.NrTraseu))].join(', ');
+        console.warn(data.IDs.find(id => id.stopId === i.stopId).coord)
+        const latlong = data.IDs.find(id => id.stopId === i.stopId).coord.split(',').map(c => parseFloat(c.trim()));
+        const stopCircle = L.circleMarker(latlong, {
+          radius: 9,          // Dimensiunea cercului (raza în pixeli)
+          fillColor: "var(--map-fill)", // Culoarea din interior (ex: roșu)
+          color: "var(--map-border-small)",     // Culoarea bordurii (ex: alb)
+          weight: 1,          // Grosimea bordurii în pixeli
+          opacity: 1,         // Opacitatea bordurii
+          fillOpacity: 0.85,    // Opacitatea umplerii
+          className: 'map_circle_small'
+        }).addTo(map)
+          .bindPopup(`<b>${i.nume}</b><br>Trasee: ${listaTraseeStr || 'Niciun traseu'}<br> <a href="./statie.html?sID=${i.stopId}">Vezi plecari din statie</a>`);
+      });
+    }
   })
 
 function searchForTrasee(ReqStopID, data) {
@@ -117,3 +141,68 @@ function searchForTrasee(ReqStopID, data) {
       });
       return results;
 }
+
+let userLocationMarker = null;
+let userAccuracyCircle = null;
+let hasCenteredOnUser = false;
+
+function enableUserLocationOnMap() {
+  if (!('geolocation' in navigator)) {
+    console.warn('Geolocation nu este suportat de acest browser.');
+    return;
+  }
+
+  // Opțional: dacă vrei să nu ceară permisiunea automat la încărcare, leagă asta de un buton
+  navigator.geolocation.watchPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const accuracy = position.coords.accuracy; // în metri
+      const latLng = [lat, lng];
+
+      if (!userLocationMarker) {
+        userLocationMarker = L.circleMarker(latLng, {
+          radius: 8,
+          fillColor: '#3b82f6',
+          color: '#ffffff',
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 1
+        })
+          .addTo(map)
+          .bindPopup('Locația ta actuală');
+      } else {
+        userLocationMarker.setLatLng(latLng);
+      }
+
+      if (!userAccuracyCircle) {
+        userAccuracyCircle = L.circle(latLng, {
+          radius: accuracy,
+          color: '#3b82f6',
+          weight: 1,
+          opacity: 0.35,
+          fillColor: '#3b82f6',
+          fillOpacity: 0.12
+        }).addTo(map);
+      } else {
+        userAccuracyCircle.setLatLng(latLng).setRadius(accuracy);
+      }
+
+      // Centrează harta pe tine doar la prima poziție primită, ca să nu te „tragă” forțat dacă dai pan/zoom
+      if (!hasCenteredOnUser) {
+        map.setView(latLng, Math.max(map.getZoom(), 15));
+        hasCenteredOnUser = true;
+      }
+    },
+    (err) => {
+      console.warn('Eroare geolocație:', err.code, err.message);
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 5000,
+      timeout: 15000
+    }
+  );
+}
+
+enableUserLocationOnMap();

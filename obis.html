@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <title>MyTP - On-Board Infotainment Display</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
+  <link rel="canonical" href="https://mytp.pages.dev/*URL*">
+  <meta name="theme-color" content="#111155">
+  <meta name="description" content="*DESC*">
+  <meta property="og:title" content="MyTP - ">
+  <meta property="og:description" content="*DESC*">
+  <meta property="og:url" content="https://mytp.pages.dev/*URL*">
+  <meta property="og:type" content="website">
+  <!--
+  <meta property="og:image" content="https://mytp.pages.dev/Content/icon/MyTP-48px.webp">
+  -->
+  <script src="/Scripts/UiElements.js" defer></script>
+  <link rel="stylesheet" href="/styles.css">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-------Clusterele de statie gen InfoTb------->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <!---------------->
+
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.0/dist/maplibre-gl.css"/>
+  <script src="https://unpkg.com/maplibre-gl@4.7.0/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.21/leaflet-maplibre-gl.js"></script>
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <div id=menuopen></div>
+  <div id=fixbtn></div>
+  <header id=titlu></header>
+  <div id=deadTopSpace></div>
+
+  <h1></h1>
+
+  <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
+    <span class="display_flex flex_row">Urmatoarea statie :</span>
+    <span><strong>FILARMONICA PAUL CONSTANTINESCU</strong></span>
+    <span>(sosire in <strong>1min</strong>)</span>
+    <div class=mb_3></div>
+    <span>Legatura cu:</span>
+    <span><strong>1,30,44</strong></span>
+  </div>
+
+
+  <div style="width: 90%; height: 90vw; overflow: hidden;" class="display_flex justSelf_center mb_5">
+    <div id="map" style="z-index: 1; width: 100%; height: 100%; border-radius: 4.5vmin;"></div>
+  </div>
+
+
+  <header id=footer></header>
+  
+  <script src="./Scripts/mapFunctionality.js"></script>
+  <script>
+    obisDIR = "T";
+    obisTR = "30"
+  </script>
+</body>
+</html>

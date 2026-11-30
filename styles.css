@@ -1,5 +1,6 @@
 :root {
   --bg-main: #f5f5ff;
+  --themecolor: #5555aa;
   --scrollbar-thumb: #777799;
   --scrollbar-track: #f1f1f1;
   --sitename: #ccccfe;
@@ -56,6 +57,7 @@
 }
 [data-theme="dark"] {
   --bg-main: #0c0c15;
+  --themecolor: #5555aa;
   --scrollbar-thumb: #777799;
   --scrollbar-track: #1f1f1f;
   --sitename: #ccccfe;
@@ -184,8 +186,8 @@ a {
 .hidden { display: none !important; }
 .width_fitcontent { width: fit-content !important; }
 .height_fitcontent { height: fit-content; }
-.flexDir_row { flex-direction: row; }
-.flexDir_col { flex-direction: column; }
+.flex_row { flex-direction: row; }
+.flex_col { flex-direction: column; }
 
 .noscrollbar {
   &::-webkit-scrollbar {
@@ -243,8 +245,8 @@ a {
   border-radius: 1.7vw 1vw 1vw 1.7vw !important;
 }
 
-.flexDir_row_r { flex-direction: row; }
-.flexDir_col_r { flex-direction: column; }
+.flex_row_r { flex-direction: row; }
+.flex_col_r { flex-direction: column; }
 
 .fixedbtn {
   display: none;
@@ -284,6 +286,7 @@ a {
 .leaflet-popup-content-wrapper {
   background: var(--card) !important; /* Poți pune culoarea ta de fundal */
   color: var(--font) !important;
+  max-width: 55vmin !important;
   padding: 3vw 1vw !important;
   border-radius: 5vmin!important;
   box-shadow: 0 4px 5px 0px var(--card-boxshadow);
@@ -998,8 +1001,8 @@ a {
 
 /*PHONE LAYOUT*/
 @media (max-width: 979px) {
-  .flexDir_row_r { flex-direction: column; }
-  .flexDir_col_r { flex-direction: row; }
+  .flex_row_r { flex-direction: column; }
+  .flex_col_r { flex-direction: row; }
   .align_center_p {
     align-content: center;
     align-items: center;

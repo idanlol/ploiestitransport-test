@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Map Editor - MyTP</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    :root {
+      --bg-main: #0b0b0d;
+      --card-bg: rgba(18, 20, 34, 0.92);
+      --card-border: rgba(110, 130, 255, 0.22);
+      --accent: #4f7cff;
+      --accent-hover: #3b66e8;
+      --danger: #e5484d;
+      --success: #30a46c;
+      --text-main: #f3f4f8;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .editor-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(13, 14, 24, 0.96);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 1000;
+    }
+
+    .topbar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-right: 4px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(79, 124, 255, 0.18);
+      color: #93b4ff;
+      border: 1px solid rgba(79, 124, 255, 0.35);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .inp, .sel {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .inp:focus, .sel:focus {
+      border-color: var(--accent);
+    }
+
+    .sel option {
+      background: #141624;
+      color: #f3f4f8;
+    }
+
+    .btn {
+      background: rgba(79, 124, 255, 0.18);
+      color: #dbe6ff;
+      border: 1px solid rgba(79, 124, 255, 0.4);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: rgba(79, 124, 255, 0.3);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: rgba(48, 164, 108, 0.22);
+      border-color: rgba(48, 164, 108, 0.5);
+      color: #8ce9b8;
+    }
+
+    .btn-danger {
+      background: rgba(229, 72, 77, 0.2);
+      border-color: rgba(229, 72, 77, 0.45);
+      color: #ff9b9e;
+    }
+
+    .btn-active {
+      background: #f59e0b !important;
+      border-color: #fbbf24 !important;
+      color: #111 !important;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      position: relative;
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    #map {
+      flex: 1;
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+      background: #0b0b0d;
+    }
+
+    /* Crosshair hint banner */
+    .mode-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      background: rgba(245, 158, 11, 0.95);
+      color: #111;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .mode-banner.visible {
+      display: flex;
+    }
+
+    /* Side / Bottom Panel */
+    .panel {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      bottom: 12px;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s ease;
+    }
+
+    .panel.collapsed {
+      transform: translateX(calc(100% + 20px));
+    }
+
+    .panel-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .coord-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .station-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      gap: 8px;
+    }
+
+    .station-item:hover, .station-item.active {
+      border-color: var(--accent);
+      background: rgba(79, 124, 255, 0.16);
+    }
+
+    .station-item-id {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #93b4ff;
+    }
+
+    .station-item-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .station-item-warn {
+      font-size: 0.72rem;
+      color: #fbbf24;
+    }
+
+    .routes-used {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .route-pill {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toggle-panel-fab {
+      position: absolute;
+      right: 12px;
+      bottom: 20px;
+      z-index: 940;
+      display: none;
+    }
+
+    .panel.collapsed + .toggle-panel-fab {
+      display: inline-flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #181b2e;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 720px) {
+      .panel {
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: auto;
+        max-height: 54dvh;
+      }
+      .panel.collapsed {
+        transform: translateY(calc(100% + 20px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="editor-layout">
+    <!-- Top Controls -->
+    <div class="topbar">
+      <div class="topbar-title">
+        <span>Map Editor</span>
+        <span class="badge" id="statsBadge">Se încarcă...</span>
+      </div>
+
+      <div class="topbar-controls">
+        <button class="btn btn-primary" id="btnNewStation">+ Stație nouă</button>
+
+        <select class="sel" id="routeSelect" title="Previzualizează traseu pe hartă">
+          <option value="">-- Previzualizare traseu --</option>
+        </select>
+
+        <select class="sel" id="dirSelect" style="display:none;">
+          <option value="StatiiTur">Tur</option>
+          <option value="StatiiRetur">Retur</option>
+        </select>
+
+        <button class="btn" id="btnToggleTiles" title="Schimbă tema hărții">Hartă: Dark</button>
+        <button class="btn btn-success" id="btnDownload">Descarcă trasee.json</button>
+        <button class="btn" id="btnCopy">Copiază JSON</button>
+        <button class="btn" id="btnLoadFile" title="Încarcă manual un fișier trasee.json">Încarcă JSON</button>
+        <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+
+    <!-- Map & Floating Editor Card -->
+    <div class="workspace">
+      <div id="map"></div>
+
+      <div class="mode-banner" id="modeBanner">
+        <span id="modeBannerText">Apasă pe hartă pentru a plasa stația</span>
+        <button class="btn" style="padding:3px 8px; background:#111; color:#fff; border:none;" id="btnCancelMode">Anulează</button>
+      </div>
+
+      <div class="panel" id="editorPanel">
+        <div class="panel-header">
+          <strong id="panelTitle" style="font-size:0.95rem;">Stații & Căutare</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" id="btnResetDraft" title="Reîncarcă din fișierul original">Reset</button>
+            <button class="btn" id="btnCollapsePanel" title="Ascunde panoul">✕</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Search & Filter -->
+          <div class="field-group">
+            <input type="text" class="inp" id="searchInput" placeholder="Caută după ID (S00005) sau nume..." />
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-top:2px;">
+              <input type="checkbox" id="filterBroken" />
+              <span>Arată doar stațiile goale / fără coordonate</span>
+            </label>
+          </div>
+
+          <!-- Station List -->
+          <div class="station-list" id="stationList"></div>
+
+          <!-- Selected Station Form -->
+          <div id="stationForm" style="display:none; border-top:1px solid rgba(255,255,255,0.1); padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge" id="formModeBadge">Editare stație</span>
+              <button class="btn" id="btnTapPlace" style="font-size:0.78rem;">📍 Mută prin click pe hartă</button>
+            </div>
+
+            <div class="field-group">
+              <label for="inpStopId">ID Stație</label>
+              <input type="text" class="inp" id="inpStopId" />
+            </div>
+
+            <div class="field-group">
+              <label for="inpStopName">Nume Stație</label>
+              <input type="text" class="inp" id="inpStopName" placeholder="Ex: Gara de Sud" />
+            </div>
+
+            <div class="coord-row">
+              <div class="field-group">
+                <label for="inpLat">Latitudine</label>
+                <input type="number" step="0.000001" class="inp" id="inpLat" />
+              </div>
+              <div class="field-group">
+                <label for="inpLng">Longitudine</label>
+                <input type="number" step="0.000001" class="inp" id="inpLng" />
+              </div>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted); cursor:pointer;">
+              <input type="checkbox" id="chkSyncRouteNames" checked />
+              <span>Actualizează numele și în traseele care folosesc acest ID</span>
+            </label>
+
+            <div class="field-group">
+              <label>Trasee care trec prin această stație:</label>
+              <div class="routes-used" id="routesUsedBox"></div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <button class="btn btn-primary" style="flex:1;" id="btnSaveStation">Salvează modificările</button>
+              <button class="btn btn-danger" id="btnDeleteStation">Șterge</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary toggle-panel-fab" id="btnExpandPanel">☰ Panou Stații</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="UiElements.js"></script>
+  <script>
+    if (typeof updateSEO === 'function') {
+      updateSEO('Map Editor - MyTP', '', window.location.href, false);
+    }
+
+    const DRAFT_KEY = 'mytp_mapeditor_draft_v1';
+    const NON_ROUTE_KEYS = new Set(['IDs', 'HomeTrasee', 'HomeTraseeTroleu', 'HomeTraseeTramvai', 'ZileVac']);
+
+    let traseeData = null;
+    let schema = { nameKey: 'name', coordKey: 'coord', coordAsObject: false };
+    let selectedStopId = null;
+    let isNewStation = false;
+    let mapClickMode = null; // 'new' | 'move' | null
+    let isDarkTiles = true;
+
+    // Leaflet Setup
+    const map = L.map('map', { preferCanvas: true }).setView([44.9410, 26.0230], 13);
+
+    const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 20
+    });
+
+    const lightLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    });
+
+    darkLayer.addTo(map);
+
+    const stationsLayer = L.layerGroup().addTo(map);
+    const routePreviewLayer = L.layerGroup().addTo(map);
+    let activeDraggableMarker = null;
+
+    // Helpers
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function detectSchema(idsObj) {
+      if (!idsObj) return;
+      for (const val of Object.values(idsObj)) {
+        if (val && typeof val === 'object') {
+          if ('nume' in val) schema.nameKey = 'nume';
+          else if ('name' in val) schema.nameKey = 'name';
+
+          if ('coords' in val) schema.coordKey = 'coords';
+          else if ('coord' in val) schema.coordKey = 'coord';
+
+          const c = val[schema.coordKey];
+          if (c && !Array.isArray(c) && typeof c === 'object' && 'lat' in c) {
+            schema.coordAsObject = true;
+          }
+          if (val[schema.nameKey] && c) break;
+        }
+      }
+    }
+
+    function getStationName(entry) {
+      if (!entry || typeof entry !== 'object') return '';
+      return entry[schema.nameKey] ?? entry.name ?? entry.nume ?? '';
+    }
+
+    function getStationCoords(entry) {
+      if (!entry || typeof entry !== 'object') return null;
+      const c = entry[schema.coordKey] ?? entry.coord ?? entry.coords;
+      if (Array.isArray(c) && c.length >= 2) {
+        const lat = parseFloat(c[0]);
+        const lng = parseFloat(c[1]);
+        if (!isNaN(lat) && !isNaN(lng) && (lat !== 0 || lng !== 0)) return [lat, lng];
+      } else if (c && typeof c === 'object') {
+        const lat = parseFloat(c.lat);
+        const lng = parseFloat(c.lng ?? c.lon);
+        if (!isNaN(lat) && !isNaN(lng) && (lat !== 0 || lng !== 0)) return [lat, lng];
+      }
+      return null;
+    }
+
+    function buildStationEntry(name, lat, lng, existingEntry = {}) {
+      const updated = { ...existingEntry };
+      updated[schema.nameKey] = name;
+      updated[schema.coordKey] = schema.coordAsObject
+        ? { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) }
+        : [Number(lat.toFixed(6)), Number(lng.toFixed(6))];
+      return updated;
+    }
+
+    function getNextStopId() {
+      const ids = Object.keys(traseeData?.IDs || {});
+      let maxNum = 0;
+      ids.forEach(id => {
+        const m = id.match(/^S(\d+)$/i);
+        if (m) {
+          const num = parseInt(m[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return 'S' + String(maxNum + 1).padStart(5, '0');
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(traseeData));
+      } catch (e) {
+        console.warn('Nu s-a putut salva draft-ul în localStorage:', e);
+      }
+    }
+
+    function getRouteKeys() {
+      if (!traseeData) return [];
+      return Object.keys(traseeData).filter(k => !NON_ROUTE_KEYS.has(k));
+    }
+
+    function findRoutesForStop(stopId) {
+      const found = [];
+      for (const rKey of getRouteKeys()) {
+        const r = traseeData[rKey];
+        if (!r || typeof r !== 'object') continue;
+        for (const [k, v] of Object.entries(r)) {
+          if (k.startsWith('Statii') && Array.isArray(v)) {
+            if (v.some(st => st && st.stopId === stopId)) {
+              found.push(`${rKey} (${k.replace('Statii', '')})`);
+            }
+          }
+        }
+      }
+      return found;
+    }
+
+    // Load Data
+    async function initData(forceFresh = false) {
+      if (!forceFresh) {
+        const cached = localStorage.getItem(DRAFT_KEY);
+        if (cached) {
+          try {
+            traseeData = JSON.parse(cached);
+            onDataLoaded('Draft restaurat din browser');
+            return;
+          } catch (_) {}
+        }
+      }
+
+      const paths = ['JSON/trasee.json', './trasee.json', '../JSON/trasee.json'];
+      for (const p of paths) {
+        try {
+          const res = await fetch(p + '?t=' + Date.now());
+          if (res.ok) {
+            traseeData = await res.json();
+            saveDraft();
+            onDataLoaded(`Încărcat din ${p}`);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      showToast('Apasă „Încarcă JSON” pentru a selecta trasee.json local.');
+    }
+
+    function onDataLoaded(statusMsg) {
+      if (!traseeData.IDs) traseeData.IDs = {};
+      detectSchema(traseeData.IDs);
+      populateRouteSelector();
+      renderAllMarkers();
+      renderStationList();
+      updateStats();
+      if (statusMsg) showToast(statusMsg);
+    }
+
+    function updateStats() {
+      const entries = Object.entries(traseeData?.IDs || {});
+      const valid = entries.filter(([, v]) => getStationName(v) && getStationCoords(v)).length;
+      document.getElementById('statsBadge').textContent = `${valid}/${entries.length} stații`;
+    }
+
+    // Map Markers
+    function renderAllMarkers() {
+      stationsLayer.clearLayers();
+      const ids = traseeData?.IDs || {};
+
+      for (const [stopId, entry] of Object.entries(ids)) {
+        const coords = getStationCoords(entry);
+        if (!coords) continue;
+
+        const name = getStationName(entry) || '(Fără nume)';
+        const isSelected = stopId === selectedStopId;
+
+        const marker = L.circleMarker(coords, {
+          radius: isSelected ? 8 : 6,
+          fillColor: isSelected ? '#f59e0b' : '#4f7cff',
+          color: '#ffffff',
+          weight: isSelected ? 2.5 : 1.5,
+          opacity: 1,
+          fillOpacity: 0.9
+        });
+
+        marker.bindTooltip(`<b>${stopId}</b>: ${name}`, { direction: 'top' });
+        marker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          if (mapClickMode) return;
+          selectStation(stopId, false);
+        });
+
+        marker.addTo(stationsLayer);
+      }
+    }
+
+    function setActiveDraggableMarker(lat, lng) {
+      if (activeDraggableMarker) {
+        map.removeLayer(activeDraggableMarker);
+        activeDraggableMarker = null;
+      }
+      activeDraggableMarker = L.marker([lat, lng], { draggable: true }).addTo(map);
+      activeDraggableMarker.on('dragend', () => {
+        const pos = activeDraggableMarker.getLatLng();
+        document.getElementById('inpLat').value = pos.lat.toFixed(6);
+        document.getElementById('inpLng').value = pos.lng.toFixed(6);
+        showToast('Coordonate actualizate din pin. Apasă Salvează.');
+      });
+    }
+
+    // Station List & Selection
+    function renderStationList() {
+      const listEl = document.getElementById('stationList');
+      const query = normalizeText(document.getElementById('searchInput').value);
+      const onlyBroken = document.getElementById('filterBroken').checked;
+
+      listEl.innerHTML = '';
+      const entries = Object.entries(traseeData?.IDs || {});
+
+      const filtered = entries.filter(([stopId, entry]) => {
+        const name = getStationName(entry);
+        const coords = getStationCoords(entry);
+        const isBroken = !name || !coords;
+
+        if (onlyBroken && !isBroken) return false;
+        if (!query) return true;
+
+        return normalizeText(stopId).includes(query) || normalizeText(name).includes(query);
+      });
+
+      filtered.slice(0, 80).forEach(([stopId, entry]) => {
+        const name = getStationName(entry);
+        const coords = getStationCoords(entry);
+
+        const div = document.createElement('div');
+        div.className = 'station-item' + (stopId === selectedStopId ? ' active' : '');
+        div.innerHTML = `
+          <div>
+            <div class="station-item-id">${stopId}</div>
+            <div class="station-item-name">${name || '<span style="color:#ff9b9e;">(Goală / fără nume)</span>'}</div>
+          </div>
+          <div class="station-item-warn">${coords ? '' : 'Fără coord'}</div>
+        `;
+        div.onclick = () => selectStation(stopId, true);
+        listEl.appendChild(div);
+      });
+
+      if (filtered.length > 80) {
+        const more = document.createElement('div');
+        more.style.cssText = 'font-size:0.75rem; color:var(--text-muted); text-align:center; padding:4px;';
+        more.textContent = `Se afișează primele 80 din ${filtered.length} rezultate. Folosește căutarea.`;
+        listEl.appendChild(more);
+      }
+    }
+
+    function selectStation(stopId, flyTo = true) {
+      isNewStation = false;
+      selectedStopId = stopId;
+      exitMapClickMode();
+
+      const entry = traseeData.IDs[stopId] || {};
+      const name = getStationName(entry);
+      const coords = getStationCoords(entry);
+
+      document.getElementById('editorPanel').classList.remove('collapsed');
+      document.getElementById('stationForm').style.display = 'flex';
+      document.getElementById('formModeBadge').textContent = `Editare: ${stopId}`;
+      document.getElementById('inpStopId').value = stopId;
+      document.getElementById('inpStopId').disabled = true;
+      document.getElementById('inpStopName').value = name;
+      document.getElementById('btnDeleteStation').style.display = 'inline-block';
+
+      if (coords) {
+        document.getElementById('inpLat').value = coords[0];
+        document.getElementById('inpLng').value = coords[1];
+        setActiveDraggableMarker(coords[0], coords[1]);
+        if (flyTo) map.setView(coords, Math.max(map.getZoom(), 16));
+      } else {
+        const center = map.getCenter();
+        document.getElementById('inpLat').value = center.lat.toFixed(6);
+        document.getElementById('inpLng').value = center.lng.toFixed(6);
+        setActiveDraggableMarker(center.lat, center.lng);
+      }
+
+      // Routes using this stop
+      const usedBox = document.getElementById('routesUsedBox');
+      const routes = findRoutesForStop(stopId);
+      usedBox.innerHTML = routes.length
+        ? routes.map(r => `<span class="route-pill">${r}</span>`).join('')
+        : '<span style="font-size:0.78rem; color:var(--text-muted);">Niciun traseu nu folosește momentan acest ID.</span>';
+
+      renderAllMarkers();
+      renderStationList();
+    }
+
+    function startNewStation(lat, lng) {
+      isNewStation = true;
+      selectedStopId = null;
+
+      const nextId = getNextStopId();
+      document.getElementById('editorPanel').classList.remove('collapsed');
+      document.getElementById('stationForm').style.display = 'flex';
+      document.getElementById('formModeBadge').textContent = 'Stație nouă';
+      document.getElementById('inpStopId').value = nextId;
+      document.getElementById('inpStopId').disabled = false;
+      document.getElementById('inpStopName').value = '';
+      document.getElementById('inpLat').value = lat.toFixed(6);
+      document.getElementById('inpLng').value = lng.toFixed(6);
+      document.getElementById('btnDeleteStation').style.display = 'none';
+      document.getElementById('routesUsedBox').innerHTML = '<span style="font-size:0.78rem; color:var(--text-muted);">Stație nouă.</span>';
+
+      setActiveDraggableMarker(lat, lng);
+      document.getElementById('inpStopName').focus();
+    }
+
+    function enterMapClickMode(mode, bannerText) {
+      mapClickMode = mode;
+      const banner = document.getElementById('modeBanner');
+      document.getElementById('modeBannerText').textContent = bannerText;
+      banner.classList.add('visible');
+      document.getElementById('map').style.cursor = 'crosshair';
+    }
+
+    function exitMapClickMode() {
+      mapClickMode = null;
+      document.getElementById('modeBanner').classList.remove('visible');
+      document.getElementById('map').style.cursor = '';
+    }
+
+    // Route Polyline Preview
+    function populateRouteSelector() {
+      const sel = document.getElementById('routeSelect');
+      sel.innerHTML = '<option value="">-- Previzualizare traseu --</option>';
+      getRouteKeys().forEach(rKey => {
+        const opt = document.createElement('option');
+        opt.value = rKey;
+        const r = traseeData[rKey];
+        const label = r.Cap1 && r.Cap2 ? `${rKey} (${r.Cap1} - ${r.Cap2})` : rKey;
+        opt.textContent = label;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderRoutePreview() {
+      routePreviewLayer.clearLayers();
+      const rKey = document.getElementById('routeSelect').value;
+      const dirSel = document.getElementById('dirSelect');
+
+      if (!rKey || !traseeData[rKey]) {
+        dirSel.style.display = 'none';
+        return;
+      }
+
+      const routeObj = traseeData[rKey];
+      const statiiKeys = Object.keys(routeObj).filter(k => k.startsWith('Statii') && Array.isArray(routeObj[k]));
+
+      // Sync direction dropdown options with actual keys on this route
+      const currentDir = dirSel.value;
+      dirSel.innerHTML = '';
+      statiiKeys.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = k.replace('Statii', '');
+        dirSel.appendChild(opt);
+      });
+      if (statiiKeys.includes(currentDir)) dirSel.value = currentDir;
+      dirSel.style.display = statiiKeys.length ? 'inline-block' : 'none';
+
+      const activeKey = dirSel.value;
+      const stops = routeObj[activeKey] || [];
+      const latlngs = [];
+
+      stops.forEach((st, idx) => {
+        const entry = traseeData.IDs[st.stopId];
+        const coords = getStationCoords(entry);
+        if (!coords) return;
+        latlngs.push(coords);
+
+        const seqIcon = L.divIcon({
+          className: 'seq-badge',
+          html: `<div style="background:#10b981; color:#052e16; font-weight:800; font-size:11px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.5);">${idx + 1}</div>`,
+          iconSize: [20, 20],
+          iconAnchor: [10, 10]
+        });
+
+        L.marker(coords, { icon: seqIcon, interactive: false }).addTo(routePreviewLayer);
+      });
+
+      if (latlngs.length > 1) {
+        const poly = L.polyline(latlngs, {
+          color: '#10b981',
+          weight: 4,
+          opacity: 0.8
+        }).addTo(routePreviewLayer);
+        map.fitBounds(poly.getBounds(), { padding: [40, 40] });
+      }
+    }
+
+    // Event Listeners
+    map.on('click', (e) => {
+      if (!mapClickMode) return;
+      const { lat, lng } = e.latlng;
+
+      if (mapClickMode === 'new') {
+        exitMapClickMode();
+        startNewStation(lat, lng);
+        showToast('Completează numele stației și apasă Salvează.');
+      } else if (mapClickMode === 'move') {
+        exitMapClickMode();
+        document.getElementById('inpLat').value = lat.toFixed(6);
+        document.getElementById('inpLng').value = lng.toFixed(6);
+        setActiveDraggableMarker(lat, lng);
+        showToast('Poziție actualizată. Apasă Salvează modificările.');
+      }
+    });
+
+    document.getElementById('btnNewStation').onclick = () => {
+      enterMapClickMode('new', 'Apasă pe hartă unde vrei să adaugi noua stație');
+    };
+
+    document.getElementById('btnTapPlace').onclick = () => {
+      enterMapClickMode('move', 'Apasă pe hartă pe noua poziție a stației');
+    };
+
+    document.getElementById('btnCancelMode').onclick = exitMapClickMode;
+
+    document.getElementById('btnSaveStation').onclick = () => {
+      const stopId = document.getElementById('inpStopId').value.trim();
+      const name = document.getElementById('inpStopName').value.trim();
+      const lat = parseFloat(document.getElementById('inpLat').value);
+      const lng = parseFloat(document.getElementById('inpLng').value);
+
+      if (!stopId) return showToast('Introdu un ID valid (ex: S00291).');
+      if (!name) return showToast('Introdu numele stației.');
+      if (isNaN(lat) || isNaN(lng)) return showToast('Coordonate invalide.');
+
+      if (isNewStation && traseeData.IDs[stopId]) {
+        return showToast(`ID-ul ${stopId} există deja!`);
+      }
+
+      const existing = traseeData.IDs[stopId] || {};
+      traseeData.IDs[stopId] = buildStationEntry(name, lat, lng, existing);
+
+      // Optional: sync station name inside route arrays
+      if (document.getElementById('chkSyncRouteNames').checked) {
+        for (const rKey of getRouteKeys()) {
+          const r = traseeData[rKey];
+          if (!r || typeof r !== 'object') continue;
+          for (const [k, v] of Object.entries(r)) {
+            if (k.startsWith('Statii') && Array.isArray(v)) {
+              v.forEach(st => {
+                if (st && st.stopId === stopId) {
+                  if ('nume' in st) st.nume = name;
+                  if ('name' in st) st.name = name;
+                }
+              });
+            }
+          }
+        }
+      }
+
+      saveDraft();
+      selectStation(stopId, false);
+      renderRoutePreview();
+      updateStats();
+      showToast(`Stația ${stopId} (${name}) a fost salvată.`);
+    };
+
+    document.getElementById('btnDeleteStation').onclick = () => {
+      if (!selectedStopId) return;
+      const usedIn = findRoutesForStop(selectedStopId);
+      const msg = usedIn.length
+        ? `Atenție! Stația ${selectedStopId} este folosită în traseele: ${usedIn.join(', ')}. Sigur o ștergi din IDs?`
+        : `Sigur vrei să ștergi stația ${selectedStopId}?`;
+
+      if (!confirm(msg)) return;
+
+      delete traseeData.IDs[selectedStopId];
+      selectedStopId = null;
+      if (activeDraggableMarker) {
+        map.removeLayer(activeDraggableMarker);
+        activeDraggableMarker = null;
+      }
+      document.getElementById('stationForm').style.display = 'none';
+      saveDraft();
+      renderAllMarkers();
+      renderStationList();
+      renderRoutePreview();
+      updateStats();
+      showToast('Stație ștearsă.');
+    };
+
+    // Live input sync for manual lat/lng typing
+    ['inpLat', 'inpLng'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const lat = parseFloat(document.getElementById('inpLat').value);
+        const lng = parseFloat(document.getElementById('inpLng').value);
+        if (!isNaN(lat) && !isNaN(lng)) {
+          setActiveDraggableMarker(lat, lng);
+        }
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderStationList);
+    document.getElementById('filterBroken').addEventListener('change', renderStationList);
+
+    document.getElementById('routeSelect').addEventListener('change', renderRoutePreview);
+    document.getElementById('dirSelect').addEventListener('change', renderRoutePreview);
+
+    document.getElementById('btnToggleTiles').onclick = () => {
+      isDarkTiles = !isDarkTiles;
+      if (isDarkTiles) {
+        map.removeLayer(lightLayer);
+        darkLayer.addTo(map);
+        document.getElementById('btnToggleTiles').textContent = 'Hartă: Dark';
+      } else {
+        map.removeLayer(darkLayer);
+        lightLayer.addTo(map);
+        document.getElementById('btnToggleTiles').textContent = 'Hartă: Light';
+      }
+    };
+
+    document.getElementById('btnDownload').onclick = () => {
+      if (!traseeData) return;
+      const blob = new Blob([JSON.stringify(traseeData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'trasee.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('trasee.json descărcat!');
+    };
+
+    document.getElementById('btnCopy').onclick = async () => {
+      if (!traseeData) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(traseeData, null, 2));
+        showToast('JSON copiat în clipboard!');
+      } catch (_) {
+        showToast('Nu s-a putut copia automat. Folosește Descarcă trasee.json.');
+      }
+    };
+
+    document.getElementById('btnLoadFile').onclick = () => {
+      document.getElementById('fileInput').click();
+    };
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          traseeData = JSON.parse(ev.target.result);
+          saveDraft();
+          onDataLoaded(`Încărcat ${file.name}`);
+        } catch (err) {
+          showToast('Fișier JSON invalid!');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnResetDraft').onclick = () => {
+      if (!confirm('Sigur vrei să renunți la modificările nesalvate și să reîncarci JSON-ul original?')) return;
+      localStorage.removeItem(DRAFT_KEY);
+      selectedStopId = null;
+      document.getElementById('stationForm').style.display = 'none';
+      initData(true);
+    };
+
+    document.getElementById('btnCollapsePanel').onclick = () => {
+      document.getElementById('editorPanel').classList.add('collapsed');
+    };
+
+    document.getElementById('btnExpandPanel').onclick = () => {
+      document.getElementById('editorPanel').classList.remove('collapsed');
+    };
+
+    initData();
+  </script>
+</body>
+</html>

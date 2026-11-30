@@ -19,23 +19,23 @@
   <div id=deadTopSpace></div>
 
   <div id="statieName" class="width_fitcontent display_flex justSelf_center mb_7 alignSelf_center"></div>
-  <div class="contentwrap_statie display_flex flexDir_col justSelf_center justify_center">
-    <div class="display_flex flexDir_col" id=StatieLiveETA></div>
+  <div class="contentwrap_statie display_flex flex_col justSelf_center justify_center">
+    <div class="display_flex flex_col" id=StatieLiveETA></div>
   </div>
   <div class="mb_10"></div>
   <div style="text-align: center;" class="display_flex traseeInfo mb_3 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
   
   <div class="mb_4"></div>
-  <div class="display_flex flexDir_col gap_2">
-    <div class="display_flex flexDir_row gap_3 align_center">
+  <div class="display_flex flex_col gap_2">
+    <div class="display_flex flex_row gap_3 align_center">
       <div style="width: 5vw; margin-left: 5vw; background: #3355bb77 !important;" class="card"></div>
       <div style="padding: 1vmin 0vmin;" class="anuntHint">Plecari viitoare</div>
     </div>
-    <div class="display_flex flexDir_row gap_3 align_center">
+    <div class="display_flex flex_row gap_3 align_center">
       <div style="width: 5vw; margin-left: 5vw; background: #ff10b077 !important;" class="card stopCardGrayedOut"></div>
       <div style="padding: 1vmin 0vmin;" class="anuntHint">Ultima statie a traseului</div>
     </div>
-    <div class="display_flex flexDir_row gap_3 align_center">
+    <div class="display_flex flex_row gap_3 align_center">
       <div style="width: 5vw; margin-left: 5vw; background: #ff10b077 !important;" class="card stopCardGrayedOut"></div>
       <div style="padding: 1vmin 0vmin;" class="anuntHint">Traseul nu mai are plecari azi</div>
     </div>
@@ -49,13 +49,13 @@
 
     function ContainerTraseu(LTiS, index, cardMuted, RSID) {
       return `
-      <a href="./traseu?id=${LTiS.NrTraseu}&sID=${RSID}&tDIR=${LTiS.directie}" style="background: var(--card-stopETA)" class="card ${cardMuted} statieCard display_flex flexDir_col" id="cardContainer${index}">
+      <a href="./traseu?id=${LTiS.NrTraseu}&sID=${RSID}&tDIR=${LTiS.directie}" style="background: var(--card-stopETA)" class="card ${cardMuted} statieCard display_flex flex_col" id="cardContainer${index}">
         <div class="display_flex align_center">
           <div class="abtnlink-nr statie_nr display_flex justify_center align_center">${LTiS.NrTraseu}</div>
           <div><strong>&rarr; ${LTiS.capFront}</strong></div>
         </div>
         <div class="mb_2"></div>
-        <div class="display_flex flexDir_row" id=liveETA${index} style="justify-content: space-around;"></div>
+        <div class="display_flex flex_row" id=liveETA${index} style="justify-content: space-around;"></div>
       </a>`;
     }
 
@@ -294,9 +294,9 @@
             oraGasita = `${String(oraInt).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 
             if (totalMinCursa - totalMinNow === 0) {
-              liveETAbox.innerHTML += `<div class="display_flex justify_center flexDir_col"><div class="ETAtop display_flex justify_center"><strong>acum</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
+              liveETAbox.innerHTML += `<div class="display_flex justify_center flex_col"><div class="ETAtop display_flex justify_center"><strong>acum</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
             } else {
-              liveETAbox.innerHTML += `<div class="display_flex justify_center flexDir_col"><div class="ETAtop display_flex justify_center"><strong>${totalMinCursa - totalMinNow} min</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
+              liveETAbox.innerHTML += `<div class="display_flex justify_center flex_col"><div class="ETAtop display_flex justify_center"><strong>${totalMinCursa - totalMinNow} min</strong></div><div class="ETAbottom display_flex justify_center">(${oraGasita})</div></div>`;
             }
             counterShow = counterShow + 1;
             if (counterShow === 3) break;

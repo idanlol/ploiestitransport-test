@@ -47,8 +47,8 @@
   <header id=titlu></header>
   <div id=deadTopSpace></div>
 
-  <div style="padding: 4vmin; width: 80%" class="display_flex text_center justSelf_center flexDir_col gap_2 mb_5">
-    <div class="display_flex flexDir_row gap_1 alignSelf_center">
+  <div style="padding: 4vmin; width: 80%" class="display_flex text_center justSelf_center flex_col gap_2 mb_5">
+    <div class="display_flex flex_row gap_1 alignSelf_center">
       <strong style="font-size: 4.5vmin;">Route planner</strong>
       <div style="background: #cc3300; border-radius: 50vw; padding: 1vmin 2vmin; font-weight: 700; font-size: 3vmin; color: #ffffff;">BETA</div>
     </div>
@@ -57,13 +57,13 @@
     </div>
   </div>
 
-  <div style="padding: 4vmin; width: 80%" class="card display_flex height_fitcontent justSelf_center flexDir_col gap_1">
-    <div class="routeCapete display_flex flexDir_row gap_1">
+  <div style="padding: 4vmin; width: 80%" class="card display_flex height_fitcontent justSelf_center flex_col gap_1">
+    <div class="routeCapete display_flex flex_row gap_1">
       <div class="routeSmallerFont alignSelf_center">De la :</div>
       <div id=from></div>
     </div>
     <span>|</span>
-    <div class="routeCapete display_flex flexDir_row gap_1">
+    <div class="routeCapete display_flex flex_row gap_1">
       <div class="routeSmallerFont alignSelf_center">Pana la :</div>
       <div id=to></div>
     </div>
@@ -71,17 +71,17 @@
 
   <div class="mb_3"></div>
 
-  <div style="width: 100%" id="routeResults" class="display_flex height_fitcontent justSelf_center flexDir_col align_center gap_3">
+  <div style="width: 100%" id="routeResults" class="display_flex height_fitcontent justSelf_center flex_col align_center gap_3">
     <div class=mb_5></div>
     <div class="display_flex justSelf_center alignSelf_center">Se incarca...</div>
     <!--
     test
-    <div style="padding: 4vmin; width: 80%;" class="card display_flex height_fitcontent justSelf_center flexDir_col gap_4">
-      <div style="width: 100%" class="display_flex flexDir_row justify_spacebetween">
+    <div style="padding: 4vmin; width: 80%;" class="card display_flex height_fitcontent justSelf_center flex_col gap_4">
+      <div style="width: 100%" class="display_flex flex_row justify_spacebetween">
         <div>interval gen</div>
         <div>nr schimburi</div>
       </div>
-      <div style="width: 100%" class="display_flex flexDir_row justify_spacebetween">
+      <div style="width: 100%" class="display_flex flex_row justify_spacebetween">
         <div>pleaca in x minute</div>
         <button>detalii</button>
       </div>
@@ -609,7 +609,7 @@
       console.warn('rf', ruteFiltrate)
       ruteFiltrate.forEach(r => {
         const renderWalk = (min) => `
-          <div class="display_flex flexDir_col align_center gap_1">
+          <div class="display_flex flex_col align_center gap_1">
             ${walkManSvg}
             <span class="walkManETA">${min}min</span>
           </div>
@@ -650,15 +650,15 @@
         // console.log(r)
 
         container.innerHTML += `
-          <div style="padding: 4vmin; width: 80%;" class="card display_flex height_fitcontent justSelf_center flexDir_col gap_4">
-            <div style="width: 100%" class="display_flex flexDir_row justify_spacebetween">
+          <div style="padding: 4vmin; width: 80%;" class="card display_flex height_fitcontent justSelf_center flex_col gap_4">
+            <div style="width: 100%" class="display_flex flex_row justify_spacebetween">
               <div class="routeSmallerFont">${r.timpTotal}min (${Math.floor(r.oraPlecareAbsoluta / 60)}:${r.oraPlecareAbsoluta % 60 < 10 ? `0${r.oraPlecareAbsoluta % 60}` : r.oraPlecareAbsoluta % 60} - ${Math.floor(r.oraSosiriiMinute / 60)}:${r.oraSosiriiMinute % 60 < 10 ? `0${r.oraSosiriiMinute % 60}` : r.oraSosiriiMinute % 60})</div>
               <div class="routeSmallerFont">${textSchimburi}</div>
             </div>
-            <div class="routeSteps display_flex flexDir_row align_center gap_2">
+            <div class="routeSteps display_flex flex_row align_center gap_2">
               ${pasiHtml}
             </div>
-            <div style="width: 100%" class="display_flex flexDir_row align_center justify_spacebetween">
+            <div style="width: 100%" class="display_flex flex_row align_center justify_spacebetween">
               <div class="routeSmallerFont">${r.plecareText}</div>
               <a href="./traseu.html#${r.linii[0]}.html" class="abtnlink readmore width_fitcontent">Vezi detalii ›</a>
             </div>

@@ -28,9 +28,9 @@ const isHome = window.location.pathname.endsWith('/index.html') ||
 
 let menuHint = isHome ? `<span class="menutext">Meniu</span>` : '';
 
-let TestVerValue = false; 
+let TestVerValue = true; 
 let betaVerValue = true;
-let erudaValue = false;
+let erudaValue = true;
 
 let TestVerSHOW = !TestVerValue ? `` : `<div style="color: var(--font-testver); font-size: 5vmin; font-weight: 900;">TEST VERSION</div>`;
 let betaSHOW = !betaVerValue ? `` : `<div class="colt-triunghi"><div class="colt-triunghi-text">BETA</div></div>`;
@@ -93,7 +93,7 @@ document.getElementById('titlu').insertAdjacentHTML('afterbegin',
 // https://ratph.ro/SiglaTCE.png
 
 if (document.getElementById('footer')) document.getElementById('footer').innerHTML =
-  `<div class="endtitl display_flex flexDir_col justify_center align_center">
+  `<div class="endtitl display_flex flex_col justify_center align_center">
     <span><strong>MyTP BETA version</strong></span>
     <br>
     <div style="white-space: wrap; text-align: center">Informatiile, imaginile si drepturile de autor apartin detinatorilor acestora.</div>
@@ -105,7 +105,7 @@ if (document.getElementById('footer')) document.getElementById('footer').innerHT
 
     // <span>Ultimul update: noiembrie 2026</span>
  
-  // `<div class="endtitl display_flex flexDir_col justify_center align_center">
+  // `<div class="endtitl display_flex flex_col justify_center align_center">
   //   <span>S.C.TRANSPORT CALATORI EXPRESS S.A. PLOIESTI</span>
   //   <span>Toate drepturile sunt rezervate 2009 2026</span>
   //   <span>Ultimul update: septembrie 2026</span>
@@ -164,13 +164,13 @@ document.querySelectorAll('#menu').forEach(menu => menu.innerHTML =
       </a>
       <div class="topbut width_fitcontent height_fitcontent">
         Informatii
-        <div class="floatmenu display_flex flexDir_col width_fitcontent hidden">
+        <div class="floatmenu display_flex flex_col width_fitcontent hidden">
           jjbjj
         </div>
       </div>
       <div class="topbut width_fitcontent height_fitcontent">
         Legal
-        <div class='floatmenu display_flex flexDir_col width_fitcontent hidden'>
+        <div class='floatmenu display_flex flex_col width_fitcontent hidden'>
           <a class="btnlink display_flex align_center fmawid">sjsjs</a>
           <a class="btnlink display_flex align_center fmawid">jsjsjssj</a>
           <a class="btnlink display_flex align_center fmawid">eieowjssk</a>
@@ -191,7 +191,7 @@ document.querySelectorAll('#menu').forEach(menu => menu.innerHTML =
 
 
 document.getElementById('fixbtn').innerHTML = 
-  `<div class="fixedbtnDiv gap_3 display_flex flexDir_row">
+  `<div class="fixedbtnDiv gap_3 display_flex flex_row">
     <svg id=searchIconDown onclick="searchStart()" class="searchIconClass fixedbtn display_flex alignSelf_center justSelf_end" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="7"></circle>
       <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
@@ -209,7 +209,7 @@ document.getElementById('fixbtn').innerHTML =
 // <div class="card display_flex justSelf_center alignSelf_center">test</div
 
 let menuopened = 
-  `<div style="width: 80vw; position: absolute; transform: translate(0%, 0%); bottom: 32%; right: 30%" class="display_flex gap_3 height_fitcontent justSelf_center flexDir_col justify_center">
+  `<div style="width: 80vw; position: absolute; transform: translate(0%, 0%); bottom: 32%; right: 30%" class="display_flex gap_3 height_fitcontent justSelf_center flex_col justify_center">
     <a href="/"class="menubut width_fitcontent height_fitcontent alignSelf_end">
       Acasa
     </a>
@@ -259,9 +259,9 @@ function menuopen() {
 
 let dataForSearch;
 let searchOpened = 
-  `<div id="searchOpen" style="width: 70vw; position: absolute; transform: translate(50%, 0%); right: 50%" class="display_flex gap_3 height_fitcontent justSelf_center flexDir_col justify_center">
+  `<div id="searchOpen" style="width: 70vw; position: absolute; transform: translate(50%, 0%); right: 50%" class="display_flex gap_3 height_fitcontent justSelf_center flex_col justify_center">
     <input id="searchField" type="text" placeholder="Cauta o statie..." class="mb_3 display_flex searchBox justSelf_center alignSelf_center">
-    <div id=searchResults class="display_flex gap_2 flexDir_col justSelf_center alignSelf_center"></div>
+    <div id=searchResults class="display_flex gap_2 flex_col justSelf_center alignSelf_center"></div>
   </div>`;
 function searchStart() {
   const isOpen = menuOpenElem.classList.contains('open');
@@ -320,9 +320,9 @@ function handleSearchInput(e) {
       const item = document.createElement('div');
       item.className = 'search-item';
       item.innerHTML = `
-        <a class="display_flex btnSearchResult flexDir_col" href="./statie?sID=${st.stopId}">
+        <a class="display_flex btnSearchResult flex_col" href="./statie?sID=${st.stopId}">
           <span>${st.nume}</span>
-          <div style="flex-wrap: wrap;" class="display_flex flexDir_row gap_05">${traseeInStatie}</div>
+          <div style="flex-wrap: wrap;" class="display_flex flex_row gap_05">${traseeInStatie}</div>
         </a>`;
       item.addEventListener('click', () => {
         // OutputElement.style.display = 'none'; // Ascunde dropdown-ul
