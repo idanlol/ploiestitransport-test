@@ -43,12 +43,26 @@
   <h1></h1>
 
   <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
+    <div class="display_flex flex_row justify_center align_center gap_3">
+      <span>In ce autobuz ai urcat ?</span>
+      <div class="abtnlink display_flex width_fitcontent height_fitcontent">30</div>
+    </div>
+    <div class=mb_1></div>
+    <div class="display_flex flex_col justify_center align_center gap_1">
+      <span>Unde se indreapta autobuzul ?</span>
+      <div class="abtnlink display_flex width_fitcontent height_fitcontent">HIPODROM</div>
+    </div>
+  </div>
+
+  <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
     <span class="display_flex flex_row">Urmatoarea statie :</span>
-    <span><strong>FILARMONICA PAUL CONSTANTINESCU</strong></span>
+    <span id="obisNextStop"><strong></strong></span>
+    <!--
     <span>(sosire in <strong>1min</strong>)</span>
+    -->
     <div class=mb_3></div>
     <span>Legatura cu:</span>
-    <span><strong>1,30,44</strong></span>
+    <span id="obisTransfers"><strong></strong></span>
   </div>
 
 
@@ -59,10 +73,14 @@
 
   <header id=footer></header>
   
-  <script src="./Scripts/mapFunctionality.js"></script>
   <script>
-    obisDIR = "T";
-    obisTR = "30"
+    const params = new URLSearchParams(window.location.search);
+    var obisDIR = params.get('dir') || "R";
+    var obisTR = params.get('tr') || "30";
+    // obisDIR = "R";
+    // obisTR = "30";
+
   </script>
+  <script src="./Scripts/mapFunctionality.js"></script>
 </body>
 </html>

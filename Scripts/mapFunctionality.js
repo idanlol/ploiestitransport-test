@@ -21,6 +21,10 @@ const map = L.map('map', {maxZoom: 23}).setView([44.9405, 26.0264], 12);
 let currentTileLayer = null;
 resetMapTheme()
 
+let userLocationMarker = null;
+let userAccuracyCircle = null;
+let hasCenteredOnUser = false;
+
 function resetMapTheme () {
   if (currentTileLayer) {
     map.removeLayer(currentTileLayer);
@@ -66,10 +70,13 @@ const markersCluster = L.markerClusterGroup({
   }
 });
 
-let obisDIR, obisTR;
+// let obisDIR, obisTR;
+let activeStops = [];
+let traseeCache = null;
 fetch('./JSON/trasee.json')
   .then(response => response.json())
   .then(data => {
+    traseeCache = data;
     // obisDIRval = (!obisDIR) ? "" : obisDIR;
     if (!obisDIR) {
       data.IDs.forEach(i => {
@@ -92,6 +99,7 @@ fetch('./JSON/trasee.json')
       map.addLayer(markersCluster);
     } else {
       let obisDIRval = (obisDIR == "T") ? "StatiiTur" : "StatiiRetur";
+      let activeStops = data[obisTR][obisDIRval];
       console.log(data[obisTR][obisDIRval])
       data[obisTR][obisDIRval].forEach(i => {
         if (!i.stopId) return;
@@ -110,6 +118,7 @@ fetch('./JSON/trasee.json')
         }).addTo(map)
           .bindPopup(`<b>${i.nume}</b><br>Trasee: ${listaTraseeStr || 'Niciun traseu'}<br> <a href="./statie.html?sID=${i.stopId}">Vezi plecari din statie</a>`);
       });
+      updateObisNextStop(44.91808687359778, 26.034998331882754, activeStops, traseeCache, obisTR);
     }
   })
 
@@ -142,9 +151,54 @@ function searchForTrasee(ReqStopID, data) {
       return results;
 }
 
-let userLocationMarker = null;
-let userAccuracyCircle = null;
-let hasCenteredOnUser = false;
+function distanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function updateObisNextStop(lat, lng, stopsList, allData, currentRoute) {
+  if (!Array.isArray(stopsList) || !stopsList.length || !allData?.IDs) return;
+
+  let closestIdx = 0;
+  let minDist = Infinity;
+
+  stopsList.forEach((st, idx) => {
+    const meta = allData.IDs.find((item) => item.stopId === st.stopId);
+    if (!meta?.coord) return;
+    const [sLat, sLng] = meta.coord.split(',').map((n) => parseFloat(n.trim()));
+    if (Number.isNaN(sLat) || Number.isNaN(sLng)) return;
+
+    const d = distanceMeters(lat, lng, sLat, sLng);
+    if (d < minDist) {
+      minDist = d;
+      closestIdx = idx;
+    }
+  });
+
+  // Dacă ești deja în stație (< 70m), arătăm stația următoare dacă există
+  const nextIdx = minDist < 70 && closestIdx + 1 < stopsList.length
+    ? closestIdx + 1
+    : closestIdx;
+
+  const nextStop = stopsList[nextIdx];
+  if (!nextStop) return;
+
+  const transfers = [...new Set(
+    searchForTrasee(nextStop.stopId, allData)
+      .map((r) => r.NrTraseu)
+      .filter((tr) => tr !== currentRoute)
+  )].join(', ');
+
+  const nextStopEl = document.getElementById('obisNextStop');
+  const transfersEl = document.getElementById('obisTransfers');
+  if (nextStopEl) nextStopEl.innerHTML = `<strong>${(nextStop.nume || '').toUpperCase()}</strong>`;
+  if (transfersEl) transfersEl.textContent = transfers || '-';
+}
 
 function enableUserLocationOnMap() {
   if (!('geolocation' in navigator)) {
@@ -155,8 +209,11 @@ function enableUserLocationOnMap() {
   // Opțional: dacă vrei să nu ceară permisiunea automat la încărcare, leagă asta de un buton
   navigator.geolocation.watchPosition(
     (position) => {
-      const lat = position.coords.latitude;
-      const lng = position.coords.longitude;
+      let lat = position.coords.latitude;
+      let lng = position.coords.longitude;
+      //testing
+      lat = 44.91808687359778;
+      lng = 26.034998331882754;
       const accuracy = position.coords.accuracy; // în metri
       const latLng = [lat, lng];
 
@@ -192,6 +249,9 @@ function enableUserLocationOnMap() {
       if (!hasCenteredOnUser) {
         map.setView(latLng, Math.max(map.getZoom(), 15));
         hasCenteredOnUser = true;
+        if (obisDIR && activeStops.length && traseeCache) {
+          updateObisNextStop(lat, lng, activeStops, traseeCache, obisTR);
+        }
       }
     },
     (err) => {
