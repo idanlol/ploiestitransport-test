@@ -1,4 +1,4 @@
-
+  
 
 // Exemplu: adăugarea unei stații (ex: Hale Catedrală)
 // [Latitudine, Longitudine], opțiuni vizuale
@@ -71,8 +71,13 @@ const markersCluster = L.markerClusterGroup({
 });
 
 // let obisDIR, obisTR;
+    var obisDIR = "R";
+    var obisTR = "32";
+
 let activeStops = [];
 let traseeCache = null;
+let currentTargetIndex = null;
+let lastVisitedIndex = -1;
 fetch('./JSON/trasee.json')
   .then(response => response.json())
   .then(data => {
@@ -99,13 +104,13 @@ fetch('./JSON/trasee.json')
       map.addLayer(markersCluster);
     } else {
       let obisDIRval = (obisDIR == "T") ? "StatiiTur" : "StatiiRetur";
-      let activeStops = data[obisTR][obisDIRval];
+      activeStops = data[obisTR][obisDIRval];
       console.log(data[obisTR][obisDIRval])
       data[obisTR][obisDIRval].forEach(i => {
         if (!i.stopId) return;
         const ruteInStatie = searchForTrasee(i.stopId, data);
         const listaTraseeStr = [...new Set(ruteInStatie.map(r => r.NrTraseu))].join(', ');
-        console.warn(data.IDs.find(id => id.stopId === i.stopId).coord)
+        // console.warn(data.IDs.find(id => id.stopId === i.stopId).coord)
         const latlong = data.IDs.find(id => id.stopId === i.stopId).coord.split(',').map(c => parseFloat(c.trim()));
         const stopCircle = L.circleMarker(latlong, {
           radius: 9,          // Dimensiunea cercului (raza în pixeli)
@@ -118,7 +123,7 @@ fetch('./JSON/trasee.json')
         }).addTo(map)
           .bindPopup(`<b>${i.nume}</b><br>Trasee: ${listaTraseeStr || 'Niciun traseu'}<br> <a href="./statie.html?sID=${i.stopId}">Vezi plecari din statie</a>`);
       });
-      updateObisNextStop(44.91808687359778, 26.034998331882754, activeStops, traseeCache, obisTR);
+      // updateObisNextStop(44.91808687359778, 26.034998331882754);
     }
   })
 
@@ -161,43 +166,54 @@ function distanceMeters(lat1, lon1, lat2, lon2) {
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
-function updateObisNextStop(lat, lng, stopsList, allData, currentRoute) {
-  if (!Array.isArray(stopsList) || !stopsList.length || !allData?.IDs) return;
+function updateObisNextStop(lat, lng) {
+  if (!Array.isArray(activeStops) || !activeStops.length || !traseeCache?.IDs) return;
 
-  let closestIdx = 0;
+  let closestIndex = 0;
   let minDist = Infinity;
+  // console.warn(minDist)
 
-  stopsList.forEach((st, idx) => {
-    const meta = allData.IDs.find((item) => item.stopId === st.stopId);
+  activeStops.forEach((st, index) => {
+    //console.warn(traseeCache.IDs)
+    const meta = traseeCache.IDs.find((item) => item.stopId === st.stopId);
     if (!meta?.coord) return;
     const [sLat, sLng] = meta.coord.split(',').map((n) => parseFloat(n.trim()));
     if (Number.isNaN(sLat) || Number.isNaN(sLng)) return;
 
     const d = distanceMeters(lat, lng, sLat, sLng);
     if (d < minDist) {
+      // console.log('1', minDist)
       minDist = d;
-      closestIdx = idx;
+      // console.log('2', minDist)
+      closestIndex = index;
     }
   });
 
   // Dacă ești deja în stație (< 70m), arătăm stația următoare dacă există
-  const nextIdx = minDist < 70 && closestIdx + 1 < stopsList.length
-    ? closestIdx + 1
-    : closestIdx;
-
-  const nextStop = stopsList[nextIdx];
+  if (currentTargetIndex === null) {
+    currentTargetIndex = closestIndex;
+  }
+  
+  if (minDist < 25 && closestIndex >= currentTargetIndex) {
+    lastVisitedIndex = closestIndex;
+    if (closestIndex + 1 < activeStops.length) {
+      currentTargetIndex = closestIndex + 1;
+    }
+  } else if (closestIndex > currentTargetIndex && closestIndex > lastVisitedIndex) {
+    currentTargetIndex = closestIndex;
+  }
+  
+  const nextStop = activeStops[currentTargetIndex];
   if (!nextStop) return;
 
   const transfers = [...new Set(
-    searchForTrasee(nextStop.stopId, allData)
+    searchForTrasee(nextStop.stopId, traseeCache)
       .map((r) => r.NrTraseu)
-      .filter((tr) => tr !== currentRoute)
+      .filter((tr) => tr !== obisTR)
   )].join(', ');
 
-  const nextStopEl = document.getElementById('obisNextStop');
-  const transfersEl = document.getElementById('obisTransfers');
-  if (nextStopEl) nextStopEl.innerHTML = `<strong>${(nextStop.nume || '').toUpperCase()}</strong>`;
-  if (transfersEl) transfersEl.textContent = transfers || '-';
+  document.getElementById('obisNextStop').innerHTML = `<strong>${(nextStop.nume || '').toUpperCase()}</strong>`;
+  document.getElementById('obisTransfers').innerHTML = `<strong>${transfers || '-'}</strong>`;
 }
 
 function enableUserLocationOnMap() {
@@ -212,8 +228,8 @@ function enableUserLocationOnMap() {
       let lat = position.coords.latitude;
       let lng = position.coords.longitude;
       //testing
-      lat = 44.91808687359778;
-      lng = 26.034998331882754;
+      //lat = 44.91808687359778;
+      //lng = 26.034998331882754;
       const accuracy = position.coords.accuracy; // în metri
       const latLng = [lat, lng];
 
@@ -235,7 +251,7 @@ function enableUserLocationOnMap() {
       if (!userAccuracyCircle) {
         userAccuracyCircle = L.circle(latLng, {
           radius: accuracy,
-          color: '#3b82f6',
+          color: '#3b82f600',
           weight: 1,
           opacity: 0.35,
           fillColor: '#3b82f6',
@@ -249,9 +265,9 @@ function enableUserLocationOnMap() {
       if (!hasCenteredOnUser) {
         map.setView(latLng, Math.max(map.getZoom(), 15));
         hasCenteredOnUser = true;
-        if (obisDIR && activeStops.length && traseeCache) {
-          updateObisNextStop(lat, lng, activeStops, traseeCache, obisTR);
-        }
+      }
+      if (obisDIR && activeStops.length && traseeCache) {
+        updateObisNextStop(lat, lng);
       }
     },
     (err) => {

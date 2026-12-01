@@ -45,7 +45,10 @@
   <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
     <div class="display_flex flex_row justify_center align_center gap_3">
       <span>In ce autobuz ai urcat ?</span>
-      <div class="abtnlink display_flex width_fitcontent height_fitcontent">30</div>
+      <select id="buzUrc" class="inp display_flex width_fitcontent height_fitcontent">
+        <option value="30">30</option>
+        <option value="32">32</option>
+      </select>
     </div>
     <div class=mb_1></div>
     <div class="display_flex flex_col justify_center align_center gap_1">
@@ -71,12 +74,15 @@
   </div>
 
 
-  <header id=footer></header>
+  <footer id=footer></footer>
   
   <script>
-    const params = new URLSearchParams(window.location.search);
-    var obisDIR = params.get('dir') || "R";
-    var obisTR = params.get('tr') || "30";
+    // const params = new URLSearchParams(window.location.search);
+    // var obisDIR = params.get('dir') || "R";
+    // var obisTR = params.get('tr') || "32";
+    
+    // var obisDIR = params.get('dir') || "R";
+    // var obisTR = params.get('tr') || "32";
     // obisDIR = "R";
     // obisTR = "30";
 
