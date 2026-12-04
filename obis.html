@@ -43,29 +43,34 @@
   <h1></h1>
 
   <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
-    <div class="display_flex flex_row justify_center align_center gap_3">
-      <span>In ce autobuz ai urcat ?</span>
+    <div class="display_flex flex_row flex_wrap justify_center align_center gap_3">
+      <span>In ce vehicul ai urcat ?</span>
       <select id="buzUrc" class="inp display_flex width_fitcontent height_fitcontent">
-        <option value="30">30</option>
-        <option value="32">32</option>
       </select>
     </div>
     <div class=mb_1></div>
-    <div class="display_flex flex_col justify_center align_center gap_1">
-      <span>Unde se indreapta autobuzul ?</span>
-      <div class="abtnlink display_flex width_fitcontent height_fitcontent">HIPODROM</div>
+    <div style="max-width: 100% !important;" class="display_flex flex_row flex_wrap justify_center align_center gap_1">
+      <span>Unde se indreapta ?</span>
+      <select id="buzDir" style="max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" class="inp display_flex width_fitcontent height_fitcontent">
+        <option id="buzDirT" value="T">TUR</option>
+        <option id="buzDirR" value="R">RETUR</option>
+      </select>
     </div>
   </div>
 
   <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
-    <span class="display_flex flex_row">Urmatoarea statie :</span>
-    <span id="obisNextStop"><strong></strong></span>
+    <div class="display_flex flex_row flex_wrap justify_center">
+      Urmatoarea statie :&nbsp;
+      <div id="obisNextStop"></div>
+    </div>
     <!--
     <span>(sosire in <strong>1min</strong>)</span>
     -->
-    <div class=mb_3></div>
-    <span>Legatura cu:</span>
-    <span id="obisTransfers"><strong></strong></span>
+    <div class=mb_2></div>
+    <div class="display_flex flex_row flex_wrap justify_center">
+      Legatura cu :&nbsp;
+      <div id="obisTransfers" class="text_center"></div>
+    </div>
   </div>
 
 
@@ -76,17 +81,25 @@
 
   <footer id=footer></footer>
   
+  <script src="/Scripts/mapFunctionality.js"></script>
   <script>
-    // const params = new URLSearchParams(window.location.search);
-    // var obisDIR = params.get('dir') || "R";
-    // var obisTR = params.get('tr') || "32";
-    
-    // var obisDIR = params.get('dir') || "R";
-    // var obisTR = params.get('tr') || "32";
-    // obisDIR = "R";
-    // obisTR = "30";
+    const params = new URLSearchParams(window.location.search);
+    let dir = params.get('dir') || "";
+    let tr = params.get('tr') || "";
 
+    // // testing
+    // dir = "T";
+    // tr = "402B";
+
+    const buzDirSelect = document.getElementById('buzDir');
+    if (buzDirSelect) {
+      buzDirSelect.value = dir;
+    }
+
+    if (typeof window.initObisFromParams === 'function') {
+      window.initObisFromParams(tr, dir);
+    }
   </script>
-  <script src="./Scripts/mapFunctionality.js"></script>
+
 </body>
 </html>

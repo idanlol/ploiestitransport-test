@@ -1,7 +1,7 @@
 {
   "HomeTrasee": ["1D", 2, "4B", 5, 7, 8, "22B", 28, 30, 32, 35, "35B", 36, "39B", "39C", 40, "40B", "44B", 104, 300, 301, 302, 303, 304, 307, 310, 311, 401, "402B", 444, 445],
   "HomeTraseeTroleu": [44, "44S", 202, "202S"],
-  "HomeTraseeTramvai": [101, 102],
+  "HomeTraseeTramvai": [101, 102, "TM101", "TM102"],
   
   "ZileVac": [
     "01-01-2026",
@@ -3390,6 +3390,140 @@
       "22": [2, 33],
       "23": [0, 30],
       "24": [0]
+    }
+  },
+  
+  "TM101": {
+    "Cap1": "TRAMVAIUL MOSULUI -> SPITALUL JUDETEAN",
+    "Cap2": "GARA DE SUD",
+    "Cap3": "TRAMVAIUL MOSULUI -> GARA DE SUD",
+    "Cap4": "SPITALUL JUDETEAN",
+    
+    "Variante": [
+      { "litera": ""}
+    ], 
+    
+    "StatiiTur": [
+      { "stopId": "S50001", "nume": "Spitalul Judetean", "offset": 0},
+      { "stopId": "S50002", "nume": "Fun Shop Park", "offset": 1},
+      { "stopId": "S50003", "nume": "Complex Mestesugaresc", "offset": 2},
+      { "stopId": "S50004", "nume": "Complex Mic", "offset": 2},
+      { "stopId": "S50005", "nume": "Restaurant Nord", "offset": 1},
+      { "stopId": "S50006", "nume": "8 Martie", "offset": 2},
+      { "stopId": "S50007", "nume": "Piata Mihai Viteazul", "offset": 3},
+      { "stopId": "S50008", "nume": "Colinii", "offset": 1},
+      { "stopId": "S50009", "nume": "Hale Tramvai", "offset": 3},
+      { "stopId": "S50010", "nume": "Muzeul de Istorie", "offset": 4},
+      { "stopId": "S50011", "nume": "Covurlui", "offset": 1},
+      { "stopId": "S50012", "nume": "13 Decembrie", "offset": 1},
+      { "stopId": "S50013", "nume": "Gara de Sud", "offset": 2}
+    ],
+  
+    "StatiiRetur": [
+      { "stopId": "S50014", "nume": "Gara de Sud", "offset": 0},
+      { "stopId": "S50015", "nume": "13 Decembrie", "offset": 2},
+      { "stopId": "S50016", "nume": "Covurlui", "offset": 1},
+      { "stopId": "S50017", "nume": "Muzeul de Istorie", "offset": 1},
+      { "stopId": "S50018", "nume": "Hale Tramvai", "offset": 4},
+      { "stopId": "S50019", "nume": "Colinii", "offset": 2},
+      { "stopId": "S50020", "nume": "Piata Mihai Viteazul", "offset": 1},
+      { "stopId": "S50021", "nume": "Magazin Dacia", "offset": 2},
+      { "stopId": "S50022", "nume": "Restaurant Nord", "offset": 3},
+      { "stopId": "S50023", "nume": "Complex Mic", "offset": 1},
+      { "stopId": "S50024", "nume": "Complex Mestesugaresc", "offset": 2},
+      { "stopId": "S50025", "nume": "Fun Shop Park", "offset": 1},
+      { "stopId": "S50026", "nume": "Spitalul Judetean", "offset": 1}
+    ],
+  
+    "Prog_T_LV": {
+      "13": [30],
+      "16": [30],
+      "19": [10]
+    },
+  
+    "Prog_R_LV": {
+      "14": [5],
+      "17": [25],
+      "19": [45]
+    },
+    
+    "Prog_T_SD": {
+      "13": [30],
+      "16": [30],
+      "19": [10]
+    },
+  
+    "Prog_R_SD": {
+      "14": [5],
+      "17": [25],
+      "19": [45]
+    }
+  },
+
+  "TM102": {
+    "Cap1": "TRAMVAIUL MOSULUI -> SPITALUL JUDETEAN",
+    "Cap2": "GARA DE VEST",
+    "Cap3": "TRAMVAIUL MOSULUI -> GARA DE VEST",
+    "Cap4": "SPITALUL JUDETEAN",
+    
+    "Variante": [
+      { "litera": ""}
+    ], 
+    
+    "StatiiTur": [
+      { "stopId": "S50001", "nume": "Spitalul Judetean", "offset": 0},
+      { "stopId": "S50002", "nume": "Fun Shop Park", "offset": 1},
+      { "stopId": "S50003", "nume": "Complex Mestesugaresc", "offset": 2},
+      { "stopId": "S50004", "nume": "Complex Mic", "offset": 2},
+      { "stopId": "S50005", "nume": "Restaurant Nord", "offset": 1},
+      { "stopId": "S50027", "nume": "Deltei", "offset": 2},
+      { "stopId": "S50028", "nume": "Malu Rosu", "offset": 1},
+      { "stopId": "S50029", "nume": "ACR", "offset": 2},
+      { "stopId": "S50030", "nume": "Biserica Inaltarea Domnului", "offset": 1},
+      { "stopId": "S50031", "nume": "Cosminele", "offset": 1},
+      { "stopId": "S50032", "nume": "Lamaita", "offset": 1},
+      { "stopId": "S50033", "nume": "Pasaj Marasesti", "offset": 1},
+      { "stopId": "S50034", "nume": "Gara de Vest", "offset": 1}
+    ],
+  
+    "StatiiRetur": [
+      { "stopId": "S50035", "nume": "Gara de Vest", "offset": 0},
+      { "stopId": "S50036", "nume": "Pasaj Marasesti", "offset": 1},
+      { "stopId": "S50037", "nume": "Lamaita", "offset": 1},
+      { "stopId": "S50038", "nume": "Cosminele", "offset": 1},
+      { "stopId": "S50039", "nume": "Biserica Inaltarea Domnului", "offset": 1},
+      { "stopId": "S50040", "nume": "ACR", "offset": 2},
+      { "stopId": "S50041", "nume": "Malu Rosu", "offset": 2},
+      { "stopId": "S50042", "nume": "Deltei", "offset": 1},
+      { "stopId": "S50022", "nume": "Restaurant Nord", "offset": 2},
+      { "stopId": "S50023", "nume": "Complex Mic", "offset": 1},
+      { "stopId": "S50024", "nume": "Complex Mestesugaresc", "offset": 2},
+      { "stopId": "S50025", "nume": "Fun Shop Park", "offset": 1},
+      { "stopId": "S50026", "nume": "Spitalul Judetean", "offset": 1}
+    ],
+  
+    "Prog_T_LV": {
+      "12": [10],
+      "15": [10],
+      "18": [10]
+    },
+  
+    "Prog_R_LV": {
+      "12": [50],
+      "15": [50],
+      "18": [40]
+    },
+    
+    "Prog_T_SD": {
+      "12": [10],
+      "15": [10],
+      "18": [10]
+    },
+  
+    "Prog_R_SD": {
+      "12": [50],
+      "15": [50],
+      "18": [40]
     }
   },
 

@@ -247,6 +247,7 @@ a {
 
 .flex_row_r { flex-direction: row; }
 .flex_col_r { flex-direction: column; }
+.flex_wrap { flex-wrap: wrap; }
 
 .fixedbtn {
   display: none;

@@ -157,7 +157,8 @@
                   linie,
                   sens,
                   index: index,
-                  statie: s});
+                  statie: s
+                });
               });
             });
           });
@@ -192,6 +193,7 @@
           console.log(veciniStops)
           
           let fromObj = rezolvaPunct(fromParam, data);
+          console.warn('frobj', fromObj)
           let toObj = rezolvaPunct(toParam, data);
   
           document.getElementById('from').textContent = fromObj ? fromObj.nume : (fromParam || '');
