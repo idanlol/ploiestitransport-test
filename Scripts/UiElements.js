@@ -28,9 +28,9 @@ const isHome = window.location.pathname.endsWith('/index.html') ||
 
 let menuHint = isHome ? `<span class="menutext">Meniu</span>` : '';
 
-let TestVerValue = true; 
+let TestVerValue = false; 
 let betaVerValue = true;
-let erudaValue = true;
+let erudaValue = false;
 
 let TestVerSHOW = !TestVerValue ? `` : `<div style="color: var(--font-testver); font-size: 5vmin; font-weight: 900;">TEST VERSION</div>`;
 let betaSHOW = !betaVerValue ? `` : `<div class="colt-triunghi"><div class="colt-triunghi-text">BETA</div></div>`;
