@@ -293,7 +293,7 @@
     const copyBtn = document.getElementById('copyBtn');
     copyBtn.style.display = "none";
 
-    fetch('./JSON/trasee.json')
+    fetch('https://mytp-api.duckdns.org/trasee.json')
       .then(response => response.json())
       .then(datajson => {
         data = datajson;

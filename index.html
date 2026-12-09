@@ -9,14 +9,15 @@
   <meta name="keywords" content="mytp, tce, tceph, ratp, ratph, ploiesti, transport">
   <meta name="description" content="Platforma interactivă pentru transportul public din Ploiești. Vezi trasee, stații, orare în timp real și programul mijloacelor de transport în comun TCE.">
   <meta name="theme-color" content="#111155">
-  <meta property="og:title" content="MyTP - Acasa">
+  <meta property="og:site_name" content="MyTP">
+  <meta property="og:title" content="MyTP - Pagina principala">
   <meta property="og:description" content="Site dedicat transportului public din Ploiesti. Informatii, stiri, noutati, despre SC Transport Calatori Express (TCE) Ploiesti SA, fosta RATP Ploiesti.">
   <meta property="og:url" content="https://mytp.pages.dev/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://mytp.pages.dev/">
   <!-- <meta property="og:image" content="https://transploiesti.com/calea/spre/banner-principal.png"> 
   -->
-  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <!-- <link rel="icon" type="image/png" href="https://transploiesti.com/files/dynamicContent/sites/ctje5h/images/favicon/msung62e.ico">
   -->
   <script src="./Scripts/UiElements.js" defer></script>
@@ -188,7 +189,7 @@
     
 //decodeurlcomponent
     
-    fetch('./JSON/anunturi.json')
+    fetch('https://mytp-api.duckdns.org/anunturi.json')
       .then(response => response.json())
       .then(data => {
         data.Anunturi.slice(-3).reverse().forEach(anunt=> {
@@ -212,7 +213,7 @@
          <span>${data[tr].Cap1} - ${data[tr].Cap2}</span>
        </a>` : '';
     
-    fetch('./JSON/trasee.json')
+    fetch('https://mytp-api.duckdns.org/trasee.json')
       .then(response => response.json())
       .then(data => {
         dataa = data

@@ -10,53 +10,72 @@
   <div id="results" style="margin-top: 20px;"></div>
 
   <script>
-    const svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 0 310 191" width="100%" height="100%">
-                        <style>
-                          .myTP_svg {
-                            fill: none;
-                            stroke: #1111ff;
-                            stroke-width: 12;
-                            stroke-linecap: round;
-                            stroke-linejoin: round;
-                          }
-                          .TP_svg {
-                            stroke-width: 25;
-                          }
-                        </style>
-                        <path class="myTP_svg" d="
-                          M 29 107
-                          C 34 125, 46 119, 49 104
-                          C 56 76, 62 44, 66 44
-                          C 67 44, 72 86, 76 114
-                          C 78 126, 84 125, 86 110
-                          C 92 84, 99 46, 103 46
-                          C 103 46, 108 96, 112 114
-                          C 115 126, 122 133, 130 112
-                          C 133 102, 134 96, 139 96
-                          C 139 96, 135 128, 152 127
-                          C 159 126, 169 112, 175 96
-                          C 169 135, 153 178, 134 184
-                          C 119 188, 115 172, 120 164
-                          C 139 136, 167 154, 200 120
-                        " />
-                        <line class="myTP_svg TP_svg" x1="200" y1="45" x2="250" y2="45" />
-                        <line class="myTP_svg TP_svg" x1="225" y1="45" x2="225" y2="120" />
-                        <line class="myTP_svg TP_svg" x1="280" y1="45" x2="280" y2="120" />
-                        <path class="myTP_svg TP_svg" d="
-                          M 280 45
-                          C 280 45, 320 35, 320 65
-                          C 320 65, 320 95, 280 85
-                        " />
-                      </svg>`;
+    let svgString = ``;
+    
+    // `<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 0 310 191" width="100%" height="100%">
+    //                     <style>
+    //                       .myTP_svg {
+    //                         fill: none;
+    //                         stroke: #1111ff;
+    //                         stroke-width: 12;
+    //                         stroke-linecap: round;
+    //                         stroke-linejoin: round;
+    //                       }
+    //                       .TP_svg {
+    //                         stroke-width: 25;
+    //                       }
+    //                     </style>
+    //                     <path class="myTP_svg" d="
+    //                       M 29 107
+    //                       C 34 125, 46 119, 49 104
+    //                       C 56 76, 62 44, 66 44
+    //                       C 67 44, 72 86, 76 114
+    //                       C 78 126, 84 125, 86 110
+    //                       C 92 84, 99 46, 103 46
+    //                       C 103 46, 108 96, 112 114
+    //                       C 115 126, 122 133, 130 112
+    //                       C 133 102, 134 96, 139 96
+    //                       C 139 96, 135 128, 152 127
+    //                       C 159 126, 169 112, 175 96
+    //                       C 169 135, 153 178, 134 184
+    //                       C 119 188, 115 172, 120 164
+    //                       C 139 136, 167 154, 200 120
+    //                     " />
+    //                     <line class="myTP_svg TP_svg" x1="200" y1="45" x2="250" y2="45" />
+    //                     <line class="myTP_svg TP_svg" x1="225" y1="45" x2="225" y2="120" />
+    //                     <line class="myTP_svg TP_svg" x1="280" y1="45" x2="280" y2="120" />
+    //                     <path class="myTP_svg TP_svg" d="
+    //                       M 280 45
+    //                       C 280 45, 320 35, 320 65
+    //                       C 320 65, 320 95, 280 85
+    //                     " />
+    //                   </svg>`;
+    
+    fetch('/MyTP_logo.svg')
+      .then(response => response.text())
+      .then(svg => {
+        svgString = svg;
+      });
 
     function exportWebP() {
       const sizes = [
-        { name: 'logo-48px.webp', w: 48, h: 48 },
+        { name: 'logo-48px.webp', w: 144, h: 144 },
         { name: 'logo-512px.webp', w: 512, h: 512 },
         { name: 'logo-1080px.webp', w: 1080, h: 1080 }
       ];
 
-      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      if (!svgString) return;
+      
+      const vbMatch = svgString.match(/viewBox=["'][\d.\-]+\s+[\d.\-]+\s+([\d.]+)\s+([\d.]+)["']/i);
+      const vbW = vbMatch ? parseFloat(vbMatch[1]) : 310;
+      const vbH = vbMatch ? parseFloat(vbMatch[2]) : 191;
+      
+      const fixedSvg = svgString
+        .replace(/width=["']100%["']/i, `width="${vbW}"`)
+        .replace(/height=["']100%["']/i, `height="${vbH}"`);
+      
+      const blob = new Blob([fixedSvg], { type: 'image/svg+xml;charset=utf-8' });
+      
       const url = URL.createObjectURL(blob);
       const img = new Image();
 
@@ -65,7 +84,7 @@
         resultsDiv.innerHTML = '';
 
         // Dimensiunile originale ale viewBox-ului tău (335 lățime, 191 înălțime)
-        const svgAspect = 287 / 191;
+        const svgAspect = vbW / vbH;
 
         sizes.forEach(sz => {
           const canvas = document.createElement('canvas');

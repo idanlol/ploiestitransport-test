@@ -3,7 +3,7 @@
   
 <head>
   <title>MyTP - Statie</title>
-  <link rel="icon" type="image/png" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/png" href="/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles.css">
@@ -64,7 +64,7 @@
     let tipdir, tipzi;
     let cardMuted = ``;
 
-    fetch('./JSON/trasee.json')
+    fetch('https://mytp-api.duckdns.org/trasee.json')
       .then(response => response.json())
       .then(datajson => {
         data = datajson;

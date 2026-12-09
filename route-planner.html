@@ -14,7 +14,7 @@
   <meta property="og:description" content="Găsește rapid traseul optim între două stații din rețeaua TCE Ploiești.">
   <meta property="og:url" content="https://mytp.pages.dev/route-planner">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <script src="/Scripts/UiElements.js" defer></script>
   <script src="/Scripts/news.js" defer></script>
   <link rel="stylesheet" href="/styles.css">
@@ -85,7 +85,7 @@
 
     let RPfromID, RPtoID;
 
-    fetch('./JSON/trasee.json')
+    fetch('https://mytp-api.duckdns.org/trasee.json')
       .then(response => response.json())
       .then(data => {
         dataa = data;

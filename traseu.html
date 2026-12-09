@@ -5,7 +5,7 @@
   <title>MyTP - Traseu</title>
   <meta name="description" content="Platforma interactivă pentru trasee, stații și orare în timp real în Ploiești.">
   <meta name="theme-color" content="#111155">
-  <link rel="icon" type="image/png" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/png" href="/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles.css">
@@ -167,7 +167,7 @@
       document.querySelectorAll('#nrtraseu').forEach(nr => nr.innerHTML = NrTraseuAct);
       
       //EASTER EGG (might be broken tho) : Pentru trasee si orare discontinued , schimba textul din parantezele la fetch() cu './traseeOLD.json'
-      fetch('./JSON/trasee.json')
+      fetch('https://mytp-api.duckdns.org/trasee.json')
         .then(response => response.json())
         .then(data => {
           datajson = data;

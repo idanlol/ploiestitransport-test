@@ -3,7 +3,7 @@
 
 <head>
   <title>MyTP - Anunturi</title>
-  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <meta charset="utf-8">
   <meta name="theme-color" content="#111155">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,7 +45,7 @@
   <script src="./Scripts/news.js"></script>
   <script>
 
-    fetch('./JSON/anunturi.json')
+    fetch('https://mytp-api.duckdns.org/anunturi.json')
       .then(response => response.json())
       .then(data => {
         data.Anunturi.reverse().forEach(anunt => {

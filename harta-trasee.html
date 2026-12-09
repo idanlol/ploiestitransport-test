@@ -13,7 +13,7 @@
   <meta property="og:description" content="Hartă interactivă cu toate stațiile și liniile de transport public din Ploiești.">
   <meta property="og:url" content="https://mytp.pages.dev/harta-trasee">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <script src="./Scripts/UiElements.js" defer></script>
   <link rel="stylesheet" href="./styles.css">
   
@@ -61,5 +61,19 @@
 
 
   <script src="./Scripts/mapFunctionality.js"></script>
+  <script>
+    fetch("https://tramvaimoscraciun.opendev.ro/?mode=load")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        console.log("OK:", data);
+      })
+      .catch((err) => {
+        console.warn("Fetch blocat/eșuat:", err?.name, err?.message || "CORS / rețea");
+      });
+
+  </script>
 </body>
 </html>

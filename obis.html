@@ -4,16 +4,14 @@
   <title>MyTP - On-Board Infotainment Display</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
-  <link rel="canonical" href="https://mytp.pages.dev/*URL*">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <meta name="theme-color" content="#111155">
-  <meta name="description" content="*DESC*">
-  <meta property="og:title" content="MyTP - ">
-  <meta property="og:description" content="*DESC*">
-  <meta property="og:url" content="https://mytp.pages.dev/*URL*">
+  <meta property="og:title" content="MyTP">
+  <meta property="og:description" content="">
+  <meta property="og:url" content="https://mytp.pages.dev/obis">
   <meta property="og:type" content="website">
   <!--
-  <meta property="og:image" content="https://mytp.pages.dev/Content/icon/MyTP-48px.webp">
+  <meta property="og:image" content="https://mytp.pages.dev/favicon.ico">
   -->
   <script src="/Scripts/UiElements.js" defer></script>
   <link rel="stylesheet" href="/styles.css">
@@ -40,32 +38,40 @@
   <header id=titlu></header>
   <div id=deadTopSpace></div>
 
-  <h1></h1>
+  <h1 class="sr-only"></h1>
 
   <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
-    <div class="display_flex flex_row justify_center align_center gap_3">
-      <span>In ce autobuz ai urcat ?</span>
-      <select id="buzUrc" class="inp display_flex width_fitcontent height_fitcontent">
-        <option value="30">30</option>
-        <option value="32">32</option>
+    <div class="display_flex flex_row flex_wrap justify_center align_center gap_1">
+      <span>In ce vehicul ai urcat ?</span>
+      <select style="border-radius: 50vw;" id="buzUrc" class="inp display_flex width_fitcontent height_fitcontent">
       </select>
     </div>
     <div class=mb_1></div>
-    <div class="display_flex flex_col justify_center align_center gap_1">
-      <span>Unde se indreapta autobuzul ?</span>
-      <div class="abtnlink display_flex width_fitcontent height_fitcontent">HIPODROM</div>
+    <div style="max-width: 100% !important;" class="display_flex flex_row flex_wrap justify_center align_center gap_1">
+      <!--
+      <span>Unde se indreapta ?</span>
+      -->
+      <span>Spre :</span>
+      <select style="border-radius: 50vw;" id="buzDir" style="max-width: 85%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" class="inp display_flex width_fitcontent height_fitcontent">
+        <option id="buzDirT" value="T">TUR</option>
+        <option id="buzDirR" value="R">RETUR</option>
+      </select>
     </div>
   </div>
 
   <div style="width: 80%" class="mb_7 card display_flex justSelf_center flex_col align_center gap_1">
-    <span class="display_flex flex_row">Urmatoarea statie :</span>
-    <span id="obisNextStop"><strong></strong></span>
+    <div class="display_flex flex_row flex_wrap justify_center">
+      Urmatoarea statie :&nbsp;
+      <div id="obisNextStop"></div>
+    </div>
     <!--
     <span>(sosire in <strong>1min</strong>)</span>
     -->
-    <div class=mb_3></div>
-    <span>Legatura cu:</span>
-    <span id="obisTransfers"><strong></strong></span>
+    <div class=mb_2></div>
+    <div class="display_flex flex_row flex_wrap justify_center">
+      Legatura cu :&nbsp;
+      <div id="obisTransfers" class="text_center"></div>
+    </div>
   </div>
 
 
@@ -76,17 +82,25 @@
 
   <footer id=footer></footer>
   
+  <script src="/Scripts/mapFunctionality.js"></script>
   <script>
-    // const params = new URLSearchParams(window.location.search);
-    // var obisDIR = params.get('dir') || "R";
-    // var obisTR = params.get('tr') || "32";
-    
-    // var obisDIR = params.get('dir') || "R";
-    // var obisTR = params.get('tr') || "32";
-    // obisDIR = "R";
-    // obisTR = "30";
+    const params = new URLSearchParams(window.location.search);
+    let dir = params.get('dir') || "";
+    let tr = params.get('tr') || "";
 
+    // // testing
+    // dir = "T";
+    // tr = "402B";
+
+    const buzDirSelect = document.getElementById('buzDir');
+    if (buzDirSelect) {
+      buzDirSelect.value = dir;
+    }
+
+    if (typeof window.initObisFromParams === 'function') {
+      window.initObisFromParams(tr, dir);
+    }
   </script>
-  <script src="./Scripts/mapFunctionality.js"></script>
+
 </body>
 </html>

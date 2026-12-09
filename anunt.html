@@ -3,7 +3,7 @@
 
 <head>
   <title>MyTP - Anunt</title>
-  <link rel="icon" type="image/png" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/png" href="/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles.css">
@@ -32,7 +32,7 @@
     
    // /*testing purposes, COMMENT WHEN FINISH*/ if (!window.location.hash) {window.location.hash = '#0000000_TEST'};
  
-    fetch('./JSON/anunturi.json')
+    fetch('https://mytp-api.duckdns.org/anunturi.json')
         .then(response => response.json())
         .then(data => {
           let urlparams = new URLSearchParams(window.location.search);

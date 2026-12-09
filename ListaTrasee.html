@@ -11,8 +11,8 @@
   <meta property="og:description" content="Consultă lista completă a traseelor de autobuz, tramvai și troleibuz TCE Ploiești.">
   <meta property="og:url" content="https://mytp.pages.dev/ListaTrasee">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://mytp.pages.dev/Content/icon/MyTP-48px.webp">
-  <link rel="icon" type="image/webp" href="/Content/icon/MyTP-48px.webp">
+  <meta property="og:image" content="https://mytp.pages.dev/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="stylesheet" href="./styles.css">
   <!--
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -88,7 +88,7 @@
        </a>` : '';
 
   
-  fetch('./JSON/trasee.json')
+  fetch('https://mytp-api.duckdns.org/trasee.json')
         .then(response => {
           if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);

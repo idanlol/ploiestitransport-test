@@ -5,7 +5,7 @@
   <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
   <script>eruda.init();//eruda.show()</script>
   -->
-  <link rel="icon" type="image/png" href="/Content/icon/MyTP-48px.webp">
+  <link rel="icon" type="image/png" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles.css">
   <style>
@@ -157,7 +157,8 @@
                   linie,
                   sens,
                   index: index,
-                  statie: s});
+                  statie: s
+                });
               });
             });
           });
@@ -192,6 +193,7 @@
           console.log(veciniStops)
           
           let fromObj = rezolvaPunct(fromParam, data);
+          console.warn('frobj', fromObj)
           let toObj = rezolvaPunct(toParam, data);
   
           document.getElementById('from').textContent = fromObj ? fromObj.nume : (fromParam || '');

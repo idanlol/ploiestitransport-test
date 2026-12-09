@@ -159,7 +159,7 @@
     if (!fromId || !toId) {
       resultsContainer.innerHTML = `<div class="route-card" style="text-align: center; color: #ff8888;">Lipsește stația de plecare sau de sosire.</div>`;
     } else {
-      fetch('./JSON/trasee.json')
+      fetch('https://mytp-api.duckdns.org/trasee.json')
         .then(response => response.json())
         .then(data => {
           const statiePlecareObj = data.IDs.find(s => s.stopId === fromId);
