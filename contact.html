@@ -20,7 +20,10 @@
     });
   </script>
   <style>
-    
+    .inp {
+      min-width: 100% !important;
+      max-width: 100% !important;
+    }
   </style>
 </head>
 
@@ -30,15 +33,19 @@
   <header id=titlu></header>
   <div id=deadTopSpace></div>
 
-  <form id="contactForm" class="card display_flex width_fitcontent height_fitcontent justSelf_center flex_col gap_3">
+  <h1 class="justSelf_center">Formular de contact</h1>
+
+  <form id="contactForm" style="width: 75% !important;" class="card display_flex width_fitcontent height_fitcontent justSelf_center flex_col gap_1">
     <!-- Câmp capcană anti-spam (ascuns pentru utilizatori) -->
     <input type="text" name="website" id="website" style="display:none" tabindex="-1" autocomplete="off">
   
     <label for="nume">Nume *</label>
     <input class="inp" type="text" id="nume" name="nume" required maxlength="100" placeholder="Numele tău">
+    <div class="mb_3"></div>
   
     <label for="email">Email (opțional, pentru a primi un răspuns)</label>
     <input class="inp" type="email" id="email" name="email" maxlength="150" placeholder="nume@exemplu.ro">
+    <div class="mb_3"></div>
   
     <label for="subiect">Subiect</label>
     <select id="subiect" class="inp" name="subiect">
@@ -47,11 +54,13 @@
       <option value="Eroare pe site">Raportare eroare pe site</option>
       <option value="Altele">Altele</option>
     </select>
+    <div class="mb_3"></div>
   
     <label for="mesaj">Mesaj *</label>
     <textarea id="mesaj" class="inp" name="mesaj" rows="5" required maxlength="5000" placeholder="Scrie mesajul tău..."></textarea>
+    <div class="mb_3"></div>
   
-    <button type="submit" id="submitBtn" class="btnlink width_fitcontent alignSelf_center">Trimite mesajul</button>
+    <button type="submit" id="submitBtn" class="abtnlink bigger5 width_fitcontent alignSelf_center">Trimite mesajul</button>
     <p id="formStatus" class=""></p>
   </form>
   

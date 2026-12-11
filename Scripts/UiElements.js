@@ -93,14 +93,25 @@ document.getElementById('titlu').insertAdjacentHTML('afterbegin',
 // https://ratph.ro/SiglaTCE.png
 
 if (document.getElementById('footer')) document.getElementById('footer').innerHTML =
-  `<div class="endtitl display_flex flex_col justify_center align_center">
+  `<div class="endtitl display_flex flex_col justify_center align_start">
     <span><strong>MyTP BETA version</strong></span>
-    <br>
-    <div style="white-space: wrap; text-align: center">Informatiile, imaginile si drepturile de autor apartin detinatorilor acestora.</div>
-    <br><span>-</span><br>
-    <span>&copy 2026 MyTP</span>
-    <span>Toate drepturile sunt rezervate</span>
-    <span>Ploiesti, Romania</span>
+    <br><br>
+    <span><strong>Linkuri utile:</strong></span>
+    <a class="footerLU" href="/">- Pagina principala</a>
+    <a class="footerLU" href="/ListaTrasee">- Lista trasee</a>
+    <a class="footerLU" href="/harta-trasee">- Harta trasee</a>
+    <a class="footerLU" href="/anunturi">- Anunturi</a>
+    <a class="footerLU" href="/tarife">- Tarife</a>
+    <a class="footerLU" href="/contact">- Contact</a>
+    <a class="footerLU" href="/DespreNoi">- Despre MyTP</a>
+    <br><br>
+    <div style="white-space: wrap; text-align: start">Informatiile, imaginile si drepturile de autor apartin detinatorilor acestora.</div>
+    <br><br><br>
+    <div class="display_flex flex_col text_center">
+      <span>&copy 2026 MyTP</span>
+      <span>Toate drepturile sunt rezervate</span>
+      <span>Ploiesti, Romania</span>
+    </div>
   </div>`;
 
     // <span>Ultimul update: noiembrie 2026</span>
