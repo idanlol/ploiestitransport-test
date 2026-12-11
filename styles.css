@@ -11,7 +11,8 @@
   /*
   --footer: #ffff00aa;
   */
-  --footer: #7777ffaa;
+  --footer: #8888ffbb;
+  --font-footer: var(--font);
   --font: #111121;
   --font-muted: #4a5568;
   --font-red: #ff7777;
@@ -73,7 +74,8 @@
   /*
   --footer: #ffff00cc;
   */
-  --footer: #5555ffbb;
+  --footer: #3333bb99;
+  --font-footer: #bbbbde;
   --font: #eeeefe;
   --font-muted: #c4c4d4;
   --font-red: #ffbbbb;
@@ -133,6 +135,11 @@
 
 
 body {
+  /*
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100dvh;
+  */
   background-color: var(--bg-main);
   font-family: 'Nunito', sans-serif;
   margin: 0px;
@@ -624,7 +631,11 @@ a {
   margin: 0.5vmax;
 }
 #titlu {
+  /*
   margin-bottom: 3vmax;
+  */
+  height: 4.7vmax;
+  margin-bottom: 3.5vmax;
 }
 .imgtext {
   position: absolute;
@@ -700,8 +711,15 @@ a {
   height: fit-content;
   padding: 3vw 2vw;
   background-color: var(--footer);
+  color: var(--font-footer);
   font-weight: 700;
+  margin-top: 15vmin;
+  /*
   margin-top: 400px;
+  */
+}
+.footerLU {
+  color: var(--font-footer);
 }
 .searchIconClass {
   width: 1.1vw;
@@ -1009,8 +1027,11 @@ a {
 #searchIconDown {
   display: none;
 }
-#deadTopSpace {
+#ddeadTopSpace {
+  height: 3vmax;
+  /*
   height: 4.7vmax;
+  */
 }
 #StatieLiveETA {
   gap: 2vw;
@@ -1267,6 +1288,9 @@ a {
     height: 5vmax;
     margin: 1vmax;
   }
+  #titlu {
+    height: 7.3vmax;
+  }
   .titlu {
     height: auto;
   }
@@ -1282,7 +1306,7 @@ a {
   }
   .endtitl {
     height: fit-content;
-    padding: 25vmin 3vmin;
+    padding: 25vmin 7vmin;
     font-size: 3.5vmin;
   }
   .searchIconClass {
@@ -1440,8 +1464,11 @@ a {
   #searchIconDown {
     display: flex;
   }
-  #deadTopSpace {
+  #ddeadTopSpace {
+    height: 4vmax;
+    /*
     height: 7.3vmax;
+    */
   }
   #StatieLiveETA {
   gap: 4vmin;

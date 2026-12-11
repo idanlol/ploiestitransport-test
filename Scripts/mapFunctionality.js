@@ -100,8 +100,8 @@ window.initObisFromParams = function (tr, dir) {
   }
 };
 
-fetch('./JSON/trasee.json')
-// fetch('mytp-api.duckdns.org/trasee.json')
+// fetch('./JSON/trasee.json')
+fetch('https://mytp-api.duckdns.org/trasee.json')
   .then(response => response.json())
   .then(data => {
     traseeCache = data;
