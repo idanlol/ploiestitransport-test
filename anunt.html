@@ -30,46 +30,71 @@
   <script src="./Scripts/news.js"></script>
   <script>
     
-   // /*testing purposes, COMMENT WHEN FINISH*/ if (!window.location.hash) {window.location.hash = '#0000000_TEST'};
+   // /*testing purposes, COMMENT WHEN FINISH*/ if (!window.location.search) {window.location.search = 'aID=0000000_TEST'};
  
     fetch('https://mytp-api.duckdns.org/anunturi.json')
-        .then(response => response.json())
-        .then(data => {
-          let urlparams = new URLSearchParams(window.location.search);
-          let idThisAnunt = data.Anunturi.find(item => item.idAnunt === urlparams.get('aID'));
-          // let idThisAnunt = data.Anunturi.find(item => item.idAnunt === window.location.hash.replace('#', '').replace('.html', ''));
-  
-          if (idThisAnunt) {
-            let f_titlu = (!idThisAnunt.titluAnunt) ? '' : document.getElementById('newspage').innerHTML = `<div id=ntitle class="nsection height_fitcontent align_center justify_center flex_row"><div class="linetop linered display_flex"></div>${idThisAnunt.titluAnunt}</div>`;
-            let f_dataAnunt = (!idThisAnunt.dataAnunt) ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Data postarii anuntului:</strong><br>${idThisAnunt.dataAnunt}</div>`;
-            let f_traseeAfectate = (!idThisAnunt.TraseeAfectate || idThisAnunt.TraseeAfectate == "") ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Trasee afectate:</strong><br>${idThisAnunt.TraseeAfectate}</div>`;
-            let f_segmenteAfectate = (!idThisAnunt.segmenteAfectate) ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Segmente/strazi afectate:</strong><br>${idThisAnunt.segmenteAfectate}</div>`;
-            let f_perioada = (!idThisAnunt.perioada) ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Perioada afectata:</strong><br>${idThisAnunt.perioada}</div>`;
-            let f_textAnunt = (!idThisAnunt.textAnunt) ? '' : document.getElementById('newspage').innerHTML += `<div id=ntext class="nsection height_fitcontent">${idThisAnunt.textAnunt}</div>`;
-            let f_infoYellow = (idThisAnunt.infoYellow == "") ? '' : document.getElementById('newspage').innerHTML += idThisAnunt.infoYellow.map(text => {return `<div id=ninfoyellow class="nsection height_fitcontent"><div class="lineleft lineyellow display_flex"></div>${text}</div>`}).join('');
-            let f_infoRed = (idThisAnunt.infoRed == "") ? '' : document.getElementById('newspage').innerHTML += idThisAnunt.infoRed.map(text => {return `<div id=ninfored class="nsection height_fitcontent"><div class="lineleft linered display_flex"></div>${text}</div>`}).join('');
-            // document.getElementById('newspage').innerHTML += `<div id=ntext class="n_tcesa height_fitcontent">S.C. T.C.E. S.A. Ploiesti</div>`;
-            updateSEO(
-              `MyTP - ${idThisAnunt.titluAnunt}`,
-              (idThisAnunt.textAnunt || '').slice(0, 155),
-              `https://mytp.pages.dev/anunt?aID=${encodeURIComponent(idThisAnunt.idAnunt)}`,
-              true
-            );
-            
-            // let f_nv = (!idThisAnunt.nv) ? '' : document.getElementById('newspage').innerHTML += ;
-          } else {
-            document.getElementById('newspage').innerHTML = `<div class="WrongLink">Acest anunt nu exista. Verifica daca este scris corect link-ul</div>`
-            updateSEO('MyTP - Anunt', 'Anunțul căutat nu există.', window.location.href, false);
-          }
+      .then(response => response.json())
+      .then(data => {
+        let urlparams = new URLSearchParams(window.location.search);
+        // /*testing purposes, COMMENT WHEN FINISH*/ if (!urlparams.get('aID')) {urlparams.set('aID', '0000004')};
+        let idThisAnunt = data.Anunturi.find(item => item.idAnunt === urlparams.get('aID'));
+        // let idThisAnunt = data.Anunturi.find(item => item.idAnunt === window.location.hash.replace('#', '').replace('.html', ''));
 
-          //           forEach(anunt => {
-          //   anunt.TraseeAfectate.forEach(trafec => {
-          //     TrAfectFull += TrAfectPreset(trafec);
-          //   })
-          //   document.getElementById('newspag').innerHTML += AnuntPreset(anunt);
-          //   TrAfectFull = ``;
-          // });
-        });
+        if (idThisAnunt) {
+          let f_titlu = (!idThisAnunt.titluAnunt) ? '' : document.getElementById('newspage').innerHTML = `<div id=ntitle class="nsection height_fitcontent align_center justify_center flex_row"><div class="linetop linered display_flex"></div>${idThisAnunt.titluAnunt}</div>`;
+          let f_dataAnunt = (!idThisAnunt.dataAnunt) ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Data postarii anuntului:</strong><br>${idThisAnunt.dataAnunt}</div>`;
+          let f_traseeAfectate = (!idThisAnunt.TraseeAfectate || idThisAnunt.TraseeAfectate == "") ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Trasee afectate:</strong><br>${idThisAnunt.TraseeAfectate}</div>`;
+          let f_segmenteAfectate = (!idThisAnunt.segmenteAfectate) ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Segmente/strazi afectate:</strong><br>${idThisAnunt.segmenteAfectate}</div>`;
+          
+          // let f_perioada = (!idThisAnunt.perioada) ? '' : document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Perioada afectata:</strong><br>${idThisAnunt.perioada.startDay} ora ${idThisAnunt.perioada.startHour} - ${idThisAnunt.perioada.endDay} ora ${idThisAnunt.perioada.endHour}</div>`;
+          let anuntPeriod = idThisAnunt.perioada;
+          if (anuntPeriod && Object.keys(anuntPeriod) > 0) {
+            let showStartDay = (!anuntPeriod.startDay) ? '' : `${anuntPeriod.startDay}`;
+            let showStartHour = (!anuntPeriod.startHour) ? '' : `ora ${anuntPeriod.startHour}`;
+            let showEndDay = (!anuntPeriod.endDay) ? '' : `${anuntPeriod.endDay}`;
+            let showEndHour = (!anuntPeriod.endHour) ? '' : `ora ${anuntPeriod.endHour}`;
+            document.getElementById('newspage').innerHTML += `<div id=ninfo class="nsection height_fitcontent"><div class="lineleft lineblue display_flex"></div><strong>Perioada afectata:</strong><br>${showStartDay} ${showStartHour} - ${showEndDay} ${showEndHour}</div>`;
+          };
+          idThisAnunt.content.forEach(([type, text]) => {
+            if (type === 'norm') {
+              document.getElementById('newspage').innerHTML += `<div id=ntext class="nsection height_fitcontent">${text}</div>`;
+              return
+            }
+            if (type === 'yelw') {
+              document.getElementById('newspage').innerHTML += `<div id=ninfoyellow class="nsection height_fitcontent"><div class="lineleft lineyellow display_flex"></div>${text}</div>`;
+              return
+            }
+            if (type === 'redd') {
+              document.getElementById('newspage').innerHTML += `<div id=ninfored class="nsection height_fitcontent"><div class="lineleft linered display_flex"></div>${text}</div>`;
+              return
+            }
+          });
+          // let f_textAnunt = (!idThisAnunt.textAnunt) ? '' : document.getElementById('newspage').innerHTML += `<div id=ntext class="nsection height_fitcontent">${idThisAnunt.textAnunt}</div>`;
+          // let f_infoYellow = (idThisAnunt.infoYellow == "") ? '' : document.getElementById('newspage').innerHTML += idThisAnunt.infoYellow.map(text => {return `<div id=ninfoyellow class="nsection height_fitcontent"><div class="lineleft lineyellow display_flex"></div>${text}</div>`}).join('');
+          // let f_infoRed = (idThisAnunt.infoRed == "") ? '' : document.getElementById('newspage').innerHTML += idThisAnunt.infoRed.map(text => {return `<div id=ninfored class="nsection height_fitcontent"><div class="lineleft linered display_flex"></div>${text}</div>`}).join('');
+          
+          // document.getElementById('newspage').innerHTML += `<div id=ntext class="n_tcesa height_fitcontent">S.C. T.C.E. S.A. Ploiesti</div>`;
+          updateSEO(
+            `MyTP - ${idThisAnunt.titluAnunt}`,
+            (idThisAnunt.textAnunt || '').slice(0, 155),
+            `https://mytp.pages.dev/anunt?aID=${encodeURIComponent(idThisAnunt.idAnunt)}`,
+            true
+          );
+          
+          // let f_nv = (!idThisAnunt.nv) ? '' : document.getElementById('newspage').innerHTML += ;
+        } else {
+          document.getElementById('newspage').innerHTML = `<div class="WrongLink">Acest anunt nu exista. Verifica daca este scris corect link-ul</div>`
+          updateSEO('MyTP - Anunt', 'Anunțul căutat nu există.', window.location.href, false);
+        }
+
+        //           forEach(anunt => {
+        //   anunt.TraseeAfectate.forEach(trafec => {
+        //     TrAfectFull += TrAfectPreset(trafec);
+        //   })
+        //   document.getElementById('newspag').innerHTML += AnuntPreset(anunt);
+        //   TrAfectFull = ``;
+        // });
+      });
     
   </script>
 </body>
