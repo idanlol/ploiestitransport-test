@@ -28,9 +28,12 @@ const isHome = window.location.pathname.endsWith('/index.html') ||
 
 let menuHint = isHome ? `<span class="menutext">Meniu</span>` : '';
 
-let TestVerValue = false; 
+let TestVerValue = true; 
 let betaVerValue = true;
-let erudaValue = false;
+let erudaValue = true;
+let acodeSizeFix = false;
+
+if (acodeSizeFix) document.documentElement.style.textSizeAdjust = '125%';
 
 let TestVerSHOW = !TestVerValue ? `` : `<div style="color: var(--font-testver); font-size: 5vmin; font-weight: 900;">TEST VERSION</div>`;
 let betaSHOW = !betaVerValue ? `` : `<div class="colt-triunghi"><div class="colt-triunghi-text">BETA</div></div>`;

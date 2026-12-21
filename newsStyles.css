@@ -3,8 +3,8 @@
 }
 #ntitle {
   margin: -2.5vw -1vw 0vw -1vw;
-  font-size: 2.5vw;
-  font-weight: 500;
+  font-size: 2.3vw;
+  font-weight: 750;
   width: 80vw;
   padding: 3vw 1.5vw 1.5vw 1.5vw;
   background: var(--n-red);
@@ -55,7 +55,7 @@
   position: relative;
   white-space: pre-line;
   font-weight: 400;
-  font-size: 1.2vw;
+  font-size: 1qvw;
 }
 .linetop {
   height: 2.5vw !important;
@@ -113,77 +113,77 @@
     border-radius: 7vmin !important;
   }
   #ntitle {
-    margin: -2.5vw -2.5vw 0vw -2.5vw;
-    font-size: 5vw;
-    font-weight: 500;
-    width: 80vw;
-    padding: 5.5vw 4vw 5vw 4vw;
+    margin: -2.5vmin -2.5vmin 0vmin -2.5vmin;
+    font-size: 5vmin;
+    width: 80vmin;
+    padding: 5.5vmin 4vmin 5vmin 4vmin;
     border-radius: 7vmin;
   }
   #ninfo {
-    width: 70vw;
+    width: 70vmin;
     border-radius: 4vmin;
-    padding: 1.5vw 5vw;
+    padding: 1.5vmin 5vmin;
   }
   #ninfoyellow {
-    width: 70vw;
-    padding: 3vw 5vw;
+    width: 70vmin;
+    padding: 3vmin 5vmin;
     border-radius: 3vmin;
   }
   #ninfored {
     font-weight: 700;
-    width: 70vw;
-    padding: 3vw 5vw;
-    border-radius: 3vw;
+    width: 70vmin;
+    padding: 3vmin 5vmin;
+    border-radius: 3vmin;
   }
   #ntext {
-    width: 70vw;
-    padding: 3vw 0vw;
+    width: 70vmin;
+    border-radius: 4vmin;
+    padding: 1.5vmin 5vmin;
   }
   #nbtn {
-    width: 70vw!important;
+    width: 70vmin!important;
   }
   .nsection {
     font-weight: 400;
-    font-size: 3.3vw;
+    font-size: 3.3vmin;
   }
   .linetop {
-    height: 2.5vw !important;
+    height: 2.5vmin !important;
     top: 0px;
     right: 0px;
     left: 0px;
   }
   .lineleft {
-    width: 2.5vw !important;
+    width: 2.5vmin !important;
     top: 0px;
     bottom: 0px;
     left: 0px;
   }
   .n_tcesa {
-    font-size: 4vw;
+    font-size: 4vmin;
     font-weight: 500;
   }
   .bigger1 {
-    font-size: 5.5vw;
+    font-size: 5.5vmin;
   }
   .bigger2 {
-    font-size: 5vw;
-    padding: 4vw;
-    border-radius: 5vw;
+    font-size: 5vmin;
+    padding: 4vmin;
+    border-radius: 5vmin;
   }
   .bigger3 {
-    font-size: 3vw;
+    font-size: 3vmin;
   }
   .bigger4 {
-    font-size: 3.5vw;
+    font-size: 3.5vmin;
   }
   .bigger5 {
-    font-size: 5.5vw;
+    font-size: 5.5vmin;
     text-align: center;
     font-weight: 700;
-    padding: 2vw;
+    padding: 2vmin;
   }
   .articol-readmore {
-    padding: 0.7vw 2vw;
+    padding: 0.7vmin 2vmin;
   }
 }

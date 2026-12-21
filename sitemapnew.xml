@@ -19,6 +19,9 @@
     <loc>https://mytp.pages.dev/tarife</loc>
   </url>
   <url>
+    <loc>https://mytp.pages.dev/contact</loc>
+  </url>
+  <url>
     <loc>https://mytp.pages.dev/traseu?id=1</loc>
   </url>
   <url>
@@ -206,5 +209,17 @@
   </url>
   <url>
     <loc>https://mytp.pages.dev/anunt?aID=0000005</loc>
+  </url>
+  <url>
+    <loc>https://mytp.pages.dev/anunt?aID=0000006</loc>
+  </url>
+  <url>
+    <loc>https://mytp.pages.dev/anunt?aID=0000007</loc>
+  </url>
+  <url>
+    <loc>https://mytp.pages.dev/anunt?aID=0000008</loc>
+  </url>
+  <url>
+    <loc>https://mytp.pages.dev/anunt?aID=0000009</loc>
   </url>
 </urlset>

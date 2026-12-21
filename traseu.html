@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/Content/Fonts/Main_Nunito.ttf" as="font" type="font/ttf" crossorigin="anonymous">
   <link rel="stylesheet" href="./styles.css">
 </head>
 
@@ -22,13 +23,13 @@
 
   <div class="contentwrap display_flex flex_row justSelf_center justify_center gap_5 gap_r_5">
     <div class="display_flex flex_col align_center" id=TrOptions>
-      <div class="trtitle display_flex justSelf_center">
+      <div class="trtitle skeleton gap_2 display_flex justSelf_center">
         <div class="nr display_flex justify_center alignSelf_center align_center">
-          <div id="nrtraseu"></div>
+          <div class="id-nrtraseu" id="nrtraseu"></div>
         </div>
-        <h1 style="margin: 0; font-size: inherit;" class="trtext display_flex flex_col justify_center">
-          <div id=origine></div>
-          <div id=destinatie></div>
+        <h1 style="margin: 0; font-size: inherit;" class="trtext width100 display_flex flex_col justify_center">
+          <div id=origine><div class="skeltext skelTextInset width50">&nbsp;</div></div>
+          <div id=destinatie><div class="skeltext skelTextInset width75">&nbsp;</div></div>
         </h1>
         <!--
         <div class="display_flex justify_center justSelf_end nr nrchevrondiv alignSelf_center align_center">
@@ -39,10 +40,10 @@
       <div class="mb_3"></div>
       <div style="text-align: center;" class="display_flex traseeInfo mb_2 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
       <div class="mb_3"></div>
-      <div style="overflow-y: visible;" class="card display_flex width_fitcontent height_fitcontent flex_row justSelf_center gap_2">
+      <div style="overflow-y: visible;" class="card skeleton skel_card display_flex width_fitcontent height_fitcontent flex_row justSelf_center gap_2">
         <div class="gap_1 gap_r_2 display_flex flex_col align_center">
           <div class="topbut width_fitcontent height_fitcontent adropd align_center gap_1 gap_r_2 display_flex flex_row justSelf_center">
-            <span id="nrtraseu"></span>
+            <span class="id-nrtraseu" id="nrtraseu"></span>
             <span class="chevron">⌄</span>
             <div class="floatmenu display_flex flex_col width_fitcontent hidden" id="ListaVariants"></div>
           </div>
@@ -54,24 +55,27 @@
         </div>
         <div class="gap_2 gap_r_2 display_flex flex_col align_center">
           <div class="gap_2 gap_r_2 display_flex flex_row justSelf_center">
-            <a id=Tbut class="btnlink display_flex align_center btn_DIR justify_center" onclick="directie(this, 'T')">
+            <a id=Tbut class="abtnlink display_flex align_center btn_DIR justify_center" onclick="directie(this, 'T')">
               Tur
             </a>
-            <a id=Rbut class="btnlink display_flex align_center btn_DIR justify_center" onclick="directie(this, 'R')">
+            <a id=Rbut class="abtnlink display_flex align_center btn_DIR justify_center" onclick="directie(this, 'R')">
               Retur
             </a>
           </div>
           <div class="gap_2 gap_r_2 display_flex flex_row justSelf_center">
-            <a class="btnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'LV')" id=LVbut>
+            <div class="id-ziSkel abtnlink btn_ZI skeltext">Luni-Vineri</div>
+            <div class="id-ziSkel abtnlink btn_ZI skeltext">Sambata</div>
+            <div class="id-ziSkel abtnlink btn_ZI skeltext">Duminica</div>
+            <a class="hidden abtnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'LV')" id=LVbut>
               Luni-Vineri
             </a>
-            <a class="btnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'SD')" id=SDbut>
+            <a class="hidden abtnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'SD')" id=SDbut>
               Sambata-Duminica
             </a>
-            <a class="btnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'S')" id=Sbut>
+            <a class="hidden abtnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'S')" id=Sbut>
               Sambata
             </a>
-            <a class="btnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'D')" id=Dbut>
+            <a class="hidden abtnlink display_flex align_center btn_ZI width_fitcontent justify_center" onclick="zi(this, 'D')" id=Dbut>
               Duminica
             </a>
           </div>
@@ -79,18 +83,113 @@
       </div>
     </div>
     <div class="display_flex flex_col gap_5">
-      <div id="liveETAdiv" class="card display_flex flex_col gap_3">
+      <div id="liveETAdiv" class="card skeleton skel_card display_flex flex_col gap_3">
         <div style="padding: 0 !important" class="anuntHint display_flex alignSelf_center width_fitcontent">Urmatoarele plecari din statia selectata:</div>
-        <div class="display_flex flex_row" id=liveETA style="justify-content: space-around;"></div>
+        <div class="display_flex flex_row" id=liveETA style="justify-content: space-around;">
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">xxx min</div><div class="ETAbottom skeltext skelTextInset alignSelf_center width_fitcontent">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">xxx min</div><div class="ETAbottom skeltext skelTextInset alignSelf_center width_fitcontent">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">xxx min</div><div class="ETAbottom skeltext skelTextInset alignSelf_center width_fitcontent">(xx:xx)</div></div>
+        </div>
       </div>
-      <div class="card display_flex width_fitcontent height_fitcontent gap_1 gap_r_2 flex_row justSelf_center">
-        <div class="noscrollbar display_flex flex_col justify_center" id=statii></div>
+      <div id=tabelOre class="card skeleton skel_card display_flex width_fitcontent height_fitcontent gap_1 gap_r_2 flex_row justSelf_center">
+        <div class="noscrollbar display_flex flex_col justify_center" id=statii>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+          <div class="skeltext statieclass">&nbsp;</div>
+        </div>
         <div class="gap_1 gap_r_2 display_flex flex_col align_center" id=tabelintfull>
           <div class="tabelrow display_flex height_fitcontent">
             <div class="tabcell display_flex flex_row align_center cellOra">ORA</div>
             <div class="tabcell display_flex flex_row align_center cellMin">MINUTUL</div>
           </div>
-          <div id=tabelint></div>
+          
+          
+          <div id=tabelint>
+            <!--skeleton-->
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <div class="tabelrow display_flex height_fitcontent">
+              <div class="tabcell display_flex skeltext flex_row align_center cellOra">&nbsp;</div>
+              <div class="tabcell display_flex skeltext flex_row align_center cellMin"></div>
+            </div>
+            <!--skeleton-->
+          </div>
         </div>
       </div>
     </div>
@@ -164,13 +263,15 @@
       // setMetaTag('og:image', 'https://transploiesti.com/poza-ta-reprezentativa.png');
 
       
-      document.querySelectorAll('#nrtraseu').forEach(nr => nr.innerHTML = NrTraseuAct);
+      document.querySelectorAll('.id-nrtraseu').forEach(nr => nr.textContent = NrTraseuAct);
       
       //EASTER EGG (might be broken tho) : Pentru trasee si orare discontinued , schimba textul din parantezele la fetch() cu './traseeOLD.json'
       fetch('https://mytp-api.duckdns.org/trasee.json')
         .then(response => response.json())
-        .then(data => {
+        .then(async data => {
           datajson = data;
+          await new Promise(resolve => setTimeout(resolve, 200));
+          
 
           
           ZiVacanta = data.ZileVac;
@@ -182,10 +283,14 @@
             destinatieDiv.innerHTML = "Traseu inexistent";
             document.getElementById('ListaVariants').innerHTML = "";
             StatiiDiv.innerHTML = "";
-            document.getElementById('tabelintErr').innerHTML = `<div class="btnlink display_flex align_center WrongLink">Traseul #${NrTraseuAct} nu a fost gasit in baza de date.\nVerifica link-ul daca este scris corect</div>`;
+            document.getElementById('tabelintErr').innerHTML = `
+              <div class="pageInfo width_fitcontent display_flex justSelf_center text_center">Traseul ${NrTraseuAct} nu a fost gasit in baza de date.\nVerifica link-ul daca este scris corect.</div>
+              <div class="mb_7">
+              </div><a href="/" class="abtnlink btn_big display_flex width_fitcontent height_fitcontent justSelf_center">Inapoi la pagina acasa</a>            `;
             document.getElementById('TrOptions').classList.add('hidden');
             document.querySelector('.tabelrow').classList.add('hidden');
             document.getElementById('liveETAdiv').classList.add('hidden');
+            document.getElementById('tabelOre').classList.add('hidden');
             updateSEO('MyTP - Traseu', 'Traseul căutat nu există.', window.location.href, false);
             return; // Oprim executia aici pentru a evita crash-ul
           }
@@ -234,6 +339,10 @@
           } else {
             document.getElementById('LVbut').classList.remove('hidden');
           };
+          document.querySelectorAll('.id-ziSkel').forEach(s => s.classList.toggle('hidden'));
+          document.querySelectorAll('.id-cellSkel').forEach(s => s.classList.toggle('hidden'));
+          document.querySelectorAll('.skeleton').forEach(s => s.classList.toggle('skeleton'));
+          document.querySelectorAll('.skeltext').forEach(s => s.classList.toggle('skeltext'));
 
           if ((tipzi === "S" || tipzi === "D") && !nrtr[`Prog_${tipdir}_${tipzi}`]) {
             tipzi = "SD";
@@ -318,7 +427,7 @@
             console.warn(`Nu exista varianta ${NrTraseuMain}${v.litera}`);
             return "";
           };
-          return `<a class="btnlink display_flex align_center aindropd" href="./traseu?id=${NrTraseuMain}${v.litera}" onclick="traseeMainFunc()">${NrTraseuMain}${v.litera} : ${vnrtr.Cap1} - ${vnrtr.Cap2}</a>`;
+          return `<a class="abtnlink display_flex align_center aindropd" href="./traseu?id=${NrTraseuMain}${v.litera}" onclick="traseeMainFunc()">${NrTraseuMain}${v.litera} : ${vnrtr.Cap1} - ${vnrtr.Cap2}</a>`;
         })
         .join("");
     }
@@ -330,7 +439,7 @@
         .map((st, index) => {
           const selst = (!urlParams.get('sID') && index === 0) ? "selStatie" : "";
           lastOffset = lastOffset + st.offset;
-          return `<a data-stopBtnID="${stopTipDir}Stop" class="btnlink display_flex align_center statieclass ${selst}" data-sID="${datajson.IDs.find(el => el.stopId === st.stopId).stopId}" onclick="distantaMinute(${lastOffset}, this)">${datajson.IDs.find(el => el.stopId === st.stopId).nume}</a>`
+          return `<a data-stopBtnID="${stopTipDir}Stop" class="abtnlink display_flex align_center statieclass ${selst}" data-sID="${datajson.IDs.find(el => el.stopId === st.stopId).stopId}" onclick="distantaMinute(${lastOffset}, this)">${datajson.IDs.find(el => el.stopId === st.stopId).nume}</a>`
         })
         .join("");
     }
@@ -378,7 +487,7 @@
       const tabelinterv = document.getElementById('tabelint');
       tabelinterv.innerHTML = "";
       if (!ProgSelectat || Object.keys(ProgSelectat).length === 0) {
-        tabelinterv.innerHTML = `<div class="btnlink display_flex align_center WrongLink">Nu exista curse pe aceasta directie si in aceasta zi/interval de zile</div>`;
+        tabelinterv.innerHTML = `<div class="abtnlink display_flex align_center WrongLink">Nu exista curse pe aceasta directie si in aceasta zi/interval de zile</div>`;
         return;
       }
       

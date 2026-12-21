@@ -5,6 +5,9 @@
   <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
   <script>eruda.init();</script>
   -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/Content/Fonts/Main_Nunito.ttf" as="font" type="font/ttf" crossorigin="anonymous">
   <title>MyTP - Pagina principala</title>
   <meta name="keywords" content="mytp, tce, tceph, ratp, ratph, ploiesti, transport">
   <meta name="description" content="Platforma interactivă pentru transportul public din Ploiești. Vezi trasee, stații, orare în timp real și programul mijloacelor de transport în comun TCE.">
@@ -46,10 +49,6 @@
     "url": "https://mytp.pages.dev/"
   }
   </script>
-
-
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles.css">
   <style>
     
@@ -81,18 +80,18 @@
 
   <div class="mb_10 mb_r_3"></div>
   
-  <div class="display_flex gap_5 justSelf_center flex_row_r">
-    <div class="display_flex gap_5 flex_row">
+  <div class="display_flex gap_7 justSelf_center flex_row_r">
+    <div class="display_flex gap_7 flex_row">
       <a href="./anunturi" class="btnlink btnCategoryHome display_flex justify_center align_center flex_col">
         <svg xmlns="http://www.w3.org/2000/svg" class="menuSvg 1 mb_r_1 display_flex" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8 a3 3 0 1 1-5.8-1.6"/></svg>
-        <div >Anunturi</div>
+        <div>Anunturi</div>
       </a>
       <a href="./tarife" class="btnlink btnCategoryHome display_flex justify_center align_center flex_col">
         <svg xmlns="http://www.w3.org/2000/svg" class="menuSvg mb_1 mb_r_1 display_flex" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 9.5h18"/><path d="M7 14.5h4"/></svg> 
         <div>Tarife</div>
       </a>
     </div>
-    <div class="display_flex gap_5 flex_row">
+    <div class="display_flex gap_7 flex_row">
       <a href="./ListaTrasee" class="btnlink btnCategoryHome display_flex justify_center align_center flex_col">
         <svg xmlns="http://www.w3.org/2000/svg" class="menuSvg mb_1 mb_r_1 display_flex" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C3 9 22 15 19 5"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="5" r="1.7"/></svg>
         <div>Trasee</div>
@@ -125,10 +124,38 @@
   
   <div class="mb_10"></div>
   
-  <div id=newscard class="card noscrollbar width_fitcontent height_fitcontent gap_07 gap_r_2 display_flex flex_col justSelf_center">
+  <div class="card noscrollbar width_fitcontent height_fitcontent gap_07 gap_r_2 display_flex flex_col justSelf_center">
     <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">
       Ultimele anunțuri
     </div>
+    <div id=newscard class="gap_07 gap_r_2 flex_col display_flex">
+      <!-- news skeleton here -->
+      <div class="abtnlink skeleton anews display_flex align_center flex_col">
+        <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+          <div class="nnr skeltext"></div>
+          <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+        </div>
+        <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+      </div>
+      <div class="abtnlink skeleton anews display_flex align_center flex_col">
+        <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+          <div class="nnr skeltext"></div>
+          <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+        </div>
+        <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+      </div>
+      <div class="abtnlink skeleton anews display_flex align_center flex_col">
+        <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+          <div class="nnr skeltext"></div>
+          <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+        </div>
+        <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+      </div>
+      <!-- news skeleton here -->
+    </div>
+    <a class="abtnlink display_flex anews2 alignSelf_center" href="/anunturi">
+      Vezi toate anunturile
+    </a>
   </div>
   
   <div class="mb_10"></div>
@@ -137,13 +164,22 @@
     <div class="gap_3 gap_r_5 display_flex flex_col">
       <div id="trbtnTrv" class="gap_07 gap_r_2 display_flex flex_col card noscrollbar width_fitcontent height_fitcontent">
         <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">Tramvaie</div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
       </div>
       <div id="trbtnTro" class="gap_07 gap_r_2 display_flex flex_col card  noscrollbar width_fitcontent height_fitcontent">
         <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">Troleibuze</div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
       </div>
     </div>
     <div id="trbtn" style="max-height: 30vmax;" class="gap_07 gap_r_2 display_flex flex_col card noscrollbar width_fitcontent height_fitcontent">
       <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">Autobuze</div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
     </div>
   </div>
 
@@ -192,23 +228,35 @@
     fetch('https://mytp-api.duckdns.org/anunturi.json')
       .then(response => response.json())
       .then(data => {
+        document.getElementById('newscard').querySelectorAll('.skeleton').forEach(el => el.remove());
+        let maxTrAfect = 7;
         data.Anunturi.slice(-3).reverse().forEach(anunt=> {
+          let countTrAfect = 0;
           anunt.TraseeAfectate.forEach(trafec => {
-            TrAfectFull += TrAfectPreset(trafec);
-          })
+            if (countTrAfect < maxTrAfect) {
+              TrAfectFull += TrAfectPreset(trafec);
+              countTrAfect++;
+            } else if (countTrAfect === maxTrAfect) {
+              TrAfectFull += TrAfectPreset('•••');
+              countTrAfect++;
+            } else {
+              return
+            };
+          });
+          // console.log(countTrAfect)
           document.getElementById('newscard').innerHTML += AnuntPreset(anunt);
           TrAfectFull = ``;
         });
-        document.getElementById('newscard').innerHTML +=
-          `<a class="abtnlink anews display_flex anews2 alignSelf_center" href="/anunturi">
-            Vezi toate anunturile
-          </a>`
+        // document.getElementById('newscard').innerHTML +=
+        //   `<a class="abtnlink display_flex anews2 alignSelf_center" href="/anunturi">
+        //     Vezi toate anunturile
+        //   </a>`
       });
 
     let RPfromID, RPtoID;
     
     let TrBtnPreset = (tr, data) => data[tr] ?
-      `<a class="abtnlink display_flex align_center" href=./traseu?id=${tr}>
+      `<a class="abtnlink btnlinie gap_05 gap_r_1 display_flex align_center" href=./traseu?id=${tr}>
          <div class="abtnlink-nr display_flex justify_center align_center"> <span>${tr}</span> </div>
          <span>${data[tr].Cap1} - ${data[tr].Cap2}</span>
        </a>` : '';
@@ -217,6 +265,9 @@
       .then(response => response.json())
       .then(data => {
         dataa = data
+        document.getElementById('trbtnTrv').querySelectorAll('.skeleton').forEach(el => el.remove());  
+        document.getElementById('trbtnTro').querySelectorAll('.skeleton').forEach(el => el.remove());  
+        document.getElementById('trbtn').querySelectorAll('.skeleton').forEach(el => el.remove());  
         data.HomeTrasee.forEach(tr => {
           document.getElementById('trbtn').innerHTML += TrBtnPreset(tr, data);
         });
@@ -264,7 +315,7 @@
           matches.forEach(st => {
             const item = document.createElement('div');
             item.className = 'search-item';
-            item.innerHTML = `<a class="display_flex btnlink btnRouteStopSearchResult">${st.nume}</a>`;
+            item.innerHTML = `<a class="display_flex btnRouteStopSearchResult">${st.nume}</a>`;
             item.addEventListener('click', () => {
               inputElement.dataset.routesid = st.stopId;
               inputElement.value = st.nume; // Pune numele stației în input

@@ -4,6 +4,7 @@
   <title>MyTP - Trasee</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/Content/Fonts/Main_Nunito.ttf" as="font" type="font/ttf" crossorigin="anonymous">
   <meta name="description" content="Consultă lista completă a traseelor de autobuz, tramvai și troleibuz TCE Ploiești, capetele de linie și orarele actualizate.">
   <link rel="canonical" href="https://mytp.pages.dev/ListaTrasee">
   <meta name="theme-color" content="#111155">
@@ -54,13 +55,24 @@
     <div class="gap_3 gap_r_5 display_flex flex_col">
       <div id="trbtnTrv" class="gap_07 gap_r_2 display_flex flex_col card noscrollbar width_fitcontent height_fitcontent">
         <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">Tramvaie</div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
       </div>
       <div id="trbtnTro" class="gap_07 gap_r_2 display_flex flex_col card  noscrollbar width_fitcontent height_fitcontent">
         <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">Troleibuze</div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+        <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
       </div>
     </div>
     <div id="trbtn" style="max-height: 50vh;" class="gap_07 gap_r_2 display_flex flex_col card noscrollbar width_fitcontent height_fitcontent">
       <div class="display_flex justSelf_center alignSelf_center justify_center width_fitcontent">Autobuze</div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
+      <div class="abtnlink skeleton btnlinie gap_05 gap_r_1 display_flex align_center"><div class="abtnlink-nr skeltext"></div><div style="width: 100%;" class="abtnlink-nr skeltext">&nbsp;</div></div>
     </div>
   </div>
   
@@ -82,34 +94,42 @@
   // }
 
   let TrBtnPreset = (tr, data) => data[tr] ?
-      `<a class="abtnlink display_flex align_center" href=./traseu?id=${tr}>
+      `<a class="abtnlink btnlinie gap_05 gap_r_1 display_flex align_center" href=./traseu?id=${tr}>
          <div class="abtnlink-nr display_flex justify_center align_center"> <span>${tr}</span> </div>
          <span>${data[tr].Cap1} - ${data[tr].Cap2}</span>
        </a>` : '';
 
   
   fetch('https://mytp-api.duckdns.org/trasee.json')
-        .then(response => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-            console.log(response.status)
-          }
-          return response.json();
-        })
-        .then(data => {
-        // console.log(data);
-        dataa = data;
-        data.HomeTrasee.forEach(tr => {
-          document.getElementById('trbtn').innerHTML += TrBtnPreset(tr, data);
-        });
-        data.HomeTraseeTramvai.forEach(tr => {
-          document.getElementById('trbtnTrv').innerHTML += TrBtnPreset(tr, data);
-        });
-        data.HomeTraseeTroleu.forEach(tr => {
-          document.getElementById('trbtnTro').innerHTML += TrBtnPreset(tr, data);
-        });
-      })
-      .catch(err => console.error(err))
+    .then(response => response.json())
+    .then(async data => {
+      // console.log(data);
+      dataa = data;
+      await new Promise(resolve => setTimeout(resolve, 200)); // 1s delay to preview skeletons
+      document.getElementById('trbtnTrv').querySelectorAll('.skeleton').forEach(el => el.remove());  
+      document.getElementById('trbtnTro').querySelectorAll('.skeleton').forEach(el => el.remove());  
+      document.getElementById('trbtn').querySelectorAll('.skeleton').forEach(el => el.remove());  
+      data.HomeTrasee.forEach(tr => {
+        document.getElementById('trbtn').innerHTML += TrBtnPreset(tr, data);
+      });
+      data.HomeTraseeTramvai.forEach(tr => {
+        document.getElementById('trbtnTrv').innerHTML += TrBtnPreset(tr, data);
+      });
+      data.HomeTraseeTroleu.forEach(tr => {
+        document.getElementById('trbtnTro').innerHTML += TrBtnPreset(tr, data);
+      });
+    })
+    .catch(async err => {
+      console.error(err);
+      await new Promise(resolve => setTimeout(resolve, 1000)); // 1s delay to preview skeletons
+      ['trbtnTrv', 'trbtnTro', 'trbtn'].forEach(id => {
+        const box = document.getElementById(id);
+        box.querySelectorAll('.skeleton').forEach(el => el.remove());
+        box.classList.add('hidden')
+      });
+        document.getElementById('trbtn').insertAdjacentHTML('afterend', `<div class="mb_7"></div><div class="pageInfo width_fitcontent display_flex text_center alignSelf_center">Nu s-au putut încărca datele.</div><div class="mb_3"></div><button onclick="location.reload()" class="abtnlink btn_big display_flex width_fitcontent alignSelf_center">Reincarca pagina</button>`);            
+        // document.getElementById("container").appendChild(div);
+    });
   
   </script>
 </body>

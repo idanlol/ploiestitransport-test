@@ -6,6 +6,7 @@
   <link rel="icon" type="image/png" href="/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/Content/Fonts/Main_Nunito.ttf" as="font" type="font/ttf" crossorigin="anonymous">
   <link rel="stylesheet" href="./styles.css">
   <style>
     
@@ -18,9 +19,52 @@
   <header id=titlu></header>
   <div id=deadTopSpace></div>
 
-  <div id="statieName" class="width_fitcontent display_flex justSelf_center mb_7 alignSelf_center"></div>
+  <div id="statieName" class="width_fitcontent skeleton display_flex justSelf_center mb_7 alignSelf_center"><div class="skeltext">*skeleton filler*</div></div>
   <div class="contentwrap_statie display_flex flex_col justSelf_center justify_center">
-    <div class="display_flex flex_col" id=StatieLiveETA></div>
+    <div class="display_flex flex_col gap_2 gap_r_5" id=StatieLiveETA>
+      <!-- skeleton here -->
+      <div class="card skeleton skel_statieCard statieCard display_flex flex_col">
+        <div class="display_flex align_center gap_05">
+          <div class="abtnlink-nr statie_nr skeltext display_flex justify_center align_center"></div>
+          <strong>&rarr;</strong>
+          <div class="skeltext width100">&nbsp;</div>
+        </div>
+        <div class="mb_2"></div>
+        <div class="display_flex flex_row justify_spacearound" style="justify-content: space-around;">
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+        </div>
+      </div>
+      <div class="card skeleton skel_statieCard statieCard display_flex flex_col">
+        <div class="display_flex align_center gap_05">
+          <div class="abtnlink-nr statie_nr skeltext display_flex justify_center align_center"></div>
+          <strong>&rarr;</strong>
+          <div class="skeltext width100">&nbsp;</div>
+        </div>
+        <div class="mb_2"></div>
+        <div class="display_flex flex_row justify_spacearound" style="justify-content: space-around;">
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+        </div>
+      </div>
+      <div class="card skeleton skel_statieCard statieCard display_flex flex_col">
+        <div class="display_flex align_center gap_05">
+          <div class="abtnlink-nr statie_nr skeltext display_flex justify_center align_center"></div>
+          <strong>&rarr;</strong>
+          <div class="skeltext width100">&nbsp;</div>
+        </div>
+        <div class="mb_2"></div>
+        <div class="display_flex flex_row justify_spacearound" style="justify-content: space-around;">
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+          <div class="display_flex flex_col"><div class="ETAtop skeltext skelTextInset">XX min</div><div class="ETAbottom skeltext display_flex justify_center">(xx:xx)</div></div>
+        </div>
+      </div>
+      
+      <!-- skeleton here -->
+    </div>
   </div>
   <div class="mb_10"></div>
   <div style="text-align: center;" class="display_flex traseeInfo mb_3 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
@@ -49,13 +93,14 @@
 
     function ContainerTraseu(LTiS, index, cardMuted, RSID) {
       return `
-      <a href="./traseu?id=${LTiS.NrTraseu}&sID=${RSID}&tDIR=${LTiS.directie}" style="background: var(--card-stopETA)" class="card ${cardMuted} statieCard display_flex flex_col" id="cardContainer${index}">
-        <div class="display_flex align_center">
+      <a href="./traseu?id=${LTiS.NrTraseu}&sID=${RSID}&tDIR=${LTiS.directie}" class="card ${cardMuted} statieCard display_flex flex_col" id="cardContainer${index}">
+        <div class="display_flex align_center gap_05">
           <div class="abtnlink-nr statie_nr display_flex justify_center align_center">${LTiS.NrTraseu}</div>
-          <div><strong>&rarr; ${LTiS.capFront}</strong></div>
+          <strong>&rarr;</strong>
+          <div class="display_flex justSelf_center alignSelf_center justify_center"><strong>${LTiS.capFront}</strong></div>
         </div>
         <div class="mb_2"></div>
-        <div class="display_flex flex_row" id=liveETA${index} style="justify-content: space-around;"></div>
+        <div class="display_flex flex_row justify_spacearound" id=liveETA${index}></div>
       </a>`;
     }
 
@@ -63,13 +108,25 @@
     let ListaTraseeInStatie, ProgOffset;
     let tipdir, tipzi;
     let cardMuted = ``;
+    let isLoadingData = true;
 
     fetch('https://mytp-api.duckdns.org/trasee.json')
-      .then(response => response.json())
-      .then(datajson => {
+      .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+      .then(async datajson => {
         data = datajson;
+        isLoadingData = false;
         // console.log('Cache', data);
+        await new Promise(resolve => setTimeout(resolve, 200)); // 1s delay to preview skeletons
         statiiGen();
+      })
+      .catch(err => {
+        isLoadingData = false;
+        console.error('Eroare fetch trasee.json:', err);
+        document.getElementById('StatieLiveETA').innerHTML =
+          '<div class="anuntHint text_center">Nu s-au putut încărca datele. Reîncearcă.</div>';
       });
 
     window.addEventListener('hashchange', () => {
@@ -84,17 +141,26 @@
       // let ReqStopID = `${window.location.hash.replace('#', '').replace('.html', '')}`;
       // /*testing purposes, COMMENT WHEN FINISH*/ if (!window.location.hash) {ReqStopID = 'S00009'};
       // const stopId = ReqStopID.includes('=') ? ReqStopID.split('=')[1] : ReqStopID;
-      console.warn(ReqStopID);
+      console.log(ReqStopID);
       // if (!ReqStopID)
       // document.getElementById('statieName').innerHTML = data.IDs.find(st => st.stopId === ReqStopID).nume;
 
       const statieObj = data.IDs.find(st => st.stopId === ReqStopID);
       if (!statieObj) {
-        document.getElementById('statieName').innerHTML = 'Stație inexistentă';
+        document.getElementById('statieName').classList.add('hidden');
+        if (!document.getElementById('statie404')) {
+          document.getElementById('statieName').insertAdjacentHTML('afterend', `
+            <div id="statie404">
+              <div class="mb_7"></div><div style="font-size: 5vmin !important;" class="anuntHint width_fitcontent display_flex text_center justSelf_center">Nu s-a gasit statia. Verifica daca ai scris corect adresa paginii.</div>
+              <div class="mb_7"></div><a href="/" class="abtnlink btn_big display_flex width_fitcontent height_fitcontent justSelf_center">Inapoi la pagina acasa</a>
+            </div>`
+          )
+        } else return;
         updateSEO('Stație inexistentă - MyTP', 'Stația căutată nu există.', window.location.href, false);
         return;
       }
-      document.getElementById('statieName').innerHTML = statieObj.nume;
+      document.getElementById('statieName').textContent = statieObj.nume;
+      document.getElementById('statieName').classList.remove('skeleton');
       updateSEO(
         `MyTP - Stația ${statieObj.nume} | Orar și plecări live`,
         `Vezi toate traseele TCE Ploiești care opresc în stația ${statieObj.nume} și timpii de sosire în timp real.`,
@@ -230,7 +296,8 @@
       const results = [];
       Object.keys(data).forEach(trKey => {
         const traseu = data[trKey];
-        if (!traseu || typeof traseu !== 'object' || !Array.isArray(traseu.Variante) && !traseu.StatiiTur && !traseu.StatiiRetur) {
+        const hasStations = Array.isArray(traseu.StatiiTur) || Array.isArray(traseu.StatiiRetur);
+        if (!traseu || typeof traseu !== 'object' || (!Array.isArray(traseu.Variante) && !hasStations)) {
           // console.log(trKey);
           return;
         }
@@ -311,9 +378,10 @@
     }
 
 
-    
     setInterval(() => {
-      statiiGen();
+      if (!data || isLoadingData) return;
+      // refreshETAOnly();
+      statiiGen()
     }, 10000);
 
   </script>

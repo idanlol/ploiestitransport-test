@@ -9,6 +9,13 @@
     "26-12-2026",
     "01-01-2027"
   ],
+  "ZiProgS" : [
+    "26-12-2026"
+  ],
+  "ZiProgD" : [
+    "25-12-2026",
+    "01-01-2027"
+  ],
 
   "IDs" : [
     {"stopId": "S50001", "coord": "44.963041,26.007157", "nume": "Spitalul Judetean"},
@@ -4749,7 +4756,7 @@
   
   "444B": {
     "Cap1": "RAFINORILOR",
-    "Cap2": "SCOALA FLORIN COMISEL. via GARA DE SUD",
+    "Cap2": "SCOALA F. COMISEL via GARA DE SUD",
     "Cap3": "SCOALA FLORIN COMISEL",
     "Cap4": "RAFINORILOR via GARA DE SUD",
     

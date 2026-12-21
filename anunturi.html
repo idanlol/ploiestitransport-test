@@ -7,13 +7,14 @@
   <meta charset="utf-8">
   <meta name="theme-color" content="#111155">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/Content/Fonts/Main_Nunito.ttf" as="font" type="font/ttf" crossorigin="anonymous">
   <meta name="description" content="Află ultimele anunțuri TCE Ploiești: devieri de trasee, restricții de circulație, modificări de program și noutăți despre transportul public.">
   <link rel="canonical" href="https://mytp.pages.dev/anunturi">
   <meta property="og:title" content="Anunțuri și modificări trasee TCE Ploiești - MyTP">
   <meta property="og:description" content="Devieri de trasee, restricții de circulație și modificări de program TCE Ploiești.">
   <meta property="og:url" content="https://mytp.pages.dev/anunturi">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="/styles.css">
   <style>
   </style>
 
@@ -31,10 +32,76 @@
   </h1>
 
 
-  <div style="text-align: center;" class="anuntHint mb_5 display_flex justSelf_center justify_center">Click pe oricare anunt pentru a vedea mai multe detalii</div>
+  <div id="newsInfo" style="text-align: center;" class="anuntHint mb_5 display_flex justSelf_center justify_center">Click pe oricare anunt pentru a vedea mai multe detalii</div>
   <div class="gap_1 gap_r_3 display_flex flex_row_r justSelf_center">
-    <div id=newscard class="card noscrollbar width_fitcontent height_fitcontent gap_07 gap_r_2 display_flex flex_col gnews">
-      
+    <div id="newsWrapper" class="card noscrollbar width_fitcontent height_fitcontent gap_07 gap_r_2 display_flex flex_col gnews">
+      <div id=newscard class="gap_07 gap_r_2 flex_col display_flex">
+        <!-- news skeleton here -->
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <div class="abtnlink skeleton anews display_flex align_center flex_col">
+          <div style="width: 100%" class="gap_1 display_flex flex_row alignSelf_start">  
+            <div class="nnr skeltext"></div>
+            <div style="width: 100%" class="newsTrAfect skeltext display_flex alignSelf_center"></div>
+          </div>
+          <div style="width: 100%;"><div class="display_flex skeltext news3">&nbsp;</div></div>
+        </div>
+        <!-- news skeleton here -->
+      </div>
     </div>
   </div>
 
@@ -47,14 +114,37 @@
 
     fetch('https://mytp-api.duckdns.org/anunturi.json')
       .then(response => response.json())
-      .then(data => {
-        data.Anunturi.reverse().forEach(anunt => {
+      .then(async data => {
+        await new Promise(resolve => setTimeout(resolve, 200)); // 1s delay to preview skeletons
+        document.getElementById('newscard').querySelectorAll('.skeleton').forEach(el => el.remove());
+        let maxTrAfect = 7;
+        data.Anunturi.reverse().forEach(anunt=> {
+          let countTrAfect = 0;
           anunt.TraseeAfectate.forEach(trafec => {
-            TrAfectFull += TrAfectPreset(trafec);
-          })
+            if (countTrAfect < maxTrAfect) {
+              TrAfectFull += TrAfectPreset(trafec);
+              countTrAfect++;
+            } else if (countTrAfect === maxTrAfect) {
+              TrAfectFull += TrAfectPreset('•••');
+              countTrAfect++;
+            } else {
+              return
+            };
+          });
           document.getElementById('newscard').innerHTML += AnuntPreset(anunt);
           TrAfectFull = ``;
         });
+      })
+      .catch(async err => {
+        console.error(err);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        ['newsWrapper', 'newsInfo'].forEach(id => {
+          const box = document.getElementById(id);
+          box.querySelectorAll('.skeleton').forEach(el => el.remove());
+          box.classList.add('hidden')
+        });
+          document.getElementById('newsWrapper').insertAdjacentHTML('afterend', `<div class="mb_3"></div><div class="pageInfo width_fitcontent display_flex text_center alignSelf_center">Nu s-au putut încărca datele.</div><div class="mb_3"></div><button onclick="location.reload()" class="abtnlink btn_big display_flex width_fitcontent alignSelf_center">Reincarca pagina</button>`);            
+          // document.getElementById("container").appendChild(div);
       });
     
   </script>
