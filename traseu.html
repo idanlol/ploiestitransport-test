@@ -216,6 +216,8 @@
     let getDataAzi = new Date();
     let ziAct = getDataAzi.getDay();
 
+    
+
     // Sa zic ca URL-ul curent din browser este: https://site.ro/catalog?produs=laptop&id=42
     
     // const queryString = window.location.search; // ia tot ce este de la '?' incolo: "?produs=laptop&id=42"
@@ -230,7 +232,8 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     let tipdir = (!urlParams.get('tDIR')) ? "T" : (urlParams.get('tDIR')) ;
-    let tipzi = (ziAct === 6) ? "S" : (ziAct === 0) ? "D" : "LV";
+    let tipzi;
+    // let tipzi = (ziAct === 6) ? "S" : (ziAct === 0) ? "D" : "LV";
     document.getElementById(`${tipdir}but`).classList.add('sel');
 
     function traseeMainFunc() {
@@ -272,7 +275,27 @@
           datajson = data;
           await new Promise(resolve => setTimeout(resolve, 200));
           
-
+          presentDay = getDataAzi.getDay();
+          presentMonth = getDataAzi.getMonth();
+          presentYear = getDataAzi.getYear();
+          
+          ['ZiProgS', 'ZiProgD'].forEach(z => {
+            let ziProgLoop = z.replace('ZiProg', '');
+            console.warn(ziProgLoop)
+            let ziProgNr = (ziProgLoop === 'S') ? 6 : (ziProgLoop === 'D') ? 0 : 1;
+            console.warn(ziProgNr)
+            data[z].forEach(y => {
+              console.log(y)
+              let [d, m, yr] = y.split('-').map(Number);
+              console.log(d,m,yr)
+              if (d === presentDay && m === presentMonth && yr === presentYear) {
+                ziAct = ziProgNr;
+                return;
+              } 
+            })
+            console.log(ziAct)
+          })
+          tipzi = (ziAct === 6) ? "S" : (ziAct === 0) ? "D" : "LV";
           
           ZiVacanta = data.ZileVac;
           // DateNow();
