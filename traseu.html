@@ -38,7 +38,7 @@
         -->
       </div>
       <div class="mb_3"></div>
-      <div style="text-align: center;" class="display_flex traseeInfo mb_2 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
+      <div class="display_flex text_center traseeInfo traseeHint mb_2 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
       <div class="mb_3"></div>
       <div style="overflow-y: visible;" class="card skeleton skel_card display_flex width_fitcontent height_fitcontent flex_row justSelf_center gap_2">
         <div class="gap_1 gap_r_2 display_flex flex_col align_center">
@@ -82,6 +82,7 @@
         </div>
       </div>
     </div>
+    <div id="schedWarn" class="hidden text_center card width75 traseeWarn"></div>
     <div class="display_flex flex_col gap_5">
       <div id="liveETAdiv" class="card skeleton skel_card display_flex flex_col gap_3">
         <div style="padding: 0 !important" class="anuntHint display_flex alignSelf_center width_fitcontent">Urmatoarele plecari din statia selectata:</div>
@@ -214,6 +215,7 @@
     const StatiiDiv = document.getElementById('statii');
 
     let getDataAzi = new Date();
+    let isVacanta = false;
     let ziAct = getDataAzi.getDay();
 
     
@@ -258,46 +260,49 @@
         tag.setAttribute('content', content);
       }
       
-      
       // 3. Setam dinamic datele pentru social media
       setMetaTag('og:title', `Traseul ${NrTraseuAct} - TransPloiesti`);
       setMetaTag('og:description', `Vezi programul de circulatie, statiile si orele in timp real pentru traseul ${NrTraseuAct}.`);
       setMetaTag('og:url', window.location.href); // Ia exact link-ul curent cu tot cu # si ?
       // setMetaTag('og:image', 'https://transploiesti.com/poza-ta-reprezentativa.png');
-
       
       document.querySelectorAll('.id-nrtraseu').forEach(nr => nr.textContent = NrTraseuAct);
       
       //EASTER EGG (might be broken tho) : Pentru trasee si orare discontinued , schimba textul din parantezele la fetch() cu './traseeOLD.json'
       fetch('https://mytp-api.duckdns.org/trasee.json')
-        .then(response => response.json())
+        .then(response => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json()
+        })
         .then(async data => {
           datajson = data;
           await new Promise(resolve => setTimeout(resolve, 200));
           
-          presentDay = getDataAzi.getDay();
-          presentMonth = getDataAzi.getMonth();
-          presentYear = getDataAzi.getYear();
-          
+          let presentDay = getDataAzi.getDate();
+          let presentMonth = getDataAzi.getMonth() + 1;
+          let presentYear = getDataAzi.getFullYear();
           ['ZiProgS', 'ZiProgD'].forEach(z => {
             let ziProgLoop = z.replace('ZiProg', '');
-            console.warn(ziProgLoop)
             let ziProgNr = (ziProgLoop === 'S') ? 6 : (ziProgLoop === 'D') ? 0 : 1;
-            console.warn(ziProgNr)
-            data[z].forEach(y => {
-              console.log(y)
-              let [d, m, yr] = y.split('-').map(Number);
-              console.log(d,m,yr)
-              if (d === presentDay && m === presentMonth && yr === presentYear) {
+            data[z].forEach(dz => {
+              let [d, m, y] = dz.split('-').map(Number);
+              if (d === presentDay && m === presentMonth && y === presentYear) {
                 ziAct = ziProgNr;
-                return;
+                document.getElementById('schedWarn').classList.remove('hidden');
+                document.getElementById('schedWarn').innerHTML = `In data de <strong>${d}.${m}.${y}</strong>, traseele din Ploiesti circula dupa programul de <strong>${(ziProgLoop === 'S') ? 'SAMBATA' : 'DUMINICA'}</strong>`;
               } 
             })
-            console.log(ziAct)
           })
           tipzi = (ziAct === 6) ? "S" : (ziAct === 0) ? "D" : "LV";
           
-          ZiVacanta = data.ZileVac;
+          // ZiVacanta = data.ZileVac;
+          let DataNowFV = new Date();
+          data.ZileVac.forEach(z => {
+            let [zv, lv, av] = z.split('-').map(Number)
+            if (DataNowFV.getDate() === zv && DataNowFV.getMonth()+1 === lv && DataNowFV.getFullYear() === av) {
+              isVacanta = true;
+            }
+          })
           // DateNow();
           nrtr = data[NrTraseuAct];
           if (!nrtr) {
@@ -380,7 +385,12 @@
             distantaMinute(0);
           }
           
-          });
+          })
+        .catch(err => {
+          console.error('Eroare fetch trasee.json:', err);
+          // document.getElementById('StatieLiveETA').innerHTML =
+          //   '<div class="anuntHint text_center">Nu s-au putut încărca datele. Reîncearcă.</div>';
+        });
       
     }
     
@@ -450,7 +460,7 @@
             console.warn(`Nu exista varianta ${NrTraseuMain}${v.litera}`);
             return "";
           };
-          return `<a class="abtnlink display_flex align_center aindropd" href="./traseu?id=${NrTraseuMain}${v.litera}" onclick="traseeMainFunc()">${NrTraseuMain}${v.litera} : ${vnrtr.Cap1} - ${vnrtr.Cap2}</a>`;
+          return `<a class="abtnlink display_flex align_center aindropd" href="./traseu?id=${NrTraseuMain}${v.litera}">${NrTraseuMain}${v.litera} : ${vnrtr.Cap1} - ${vnrtr.Cap2}</a>`;
         })
         .join("");
     }
@@ -460,9 +470,11 @@
       let lastOffset = 0;
       return listaStatii
         .map((st, index) => {
+          const stopInfo = datajson?.IDs?.find(el => el.stopId === st.stopId);
+          if (!stopInfo) return "";
           const selst = (!urlParams.get('sID') && index === 0) ? "selStatie" : "";
           lastOffset = lastOffset + st.offset;
-          return `<a data-stopBtnID="${stopTipDir}Stop" class="abtnlink display_flex align_center statieclass ${selst}" data-sID="${datajson.IDs.find(el => el.stopId === st.stopId).stopId}" onclick="distantaMinute(${lastOffset}, this)">${datajson.IDs.find(el => el.stopId === st.stopId).nume}</a>`
+          return `<a data-stopBtnID="${stopTipDir}Stop" class="abtnlink display_flex align_center statieclass ${selst}" data-sID="${stopInfo.stopId}" onclick="distantaMinute(${lastOffset}, this)">${stopInfo.nume}</a>`
         })
         .join("");
     }
@@ -504,8 +516,8 @@
       } else if (statieClass.length > 0) {
         statieClass[0].classList.add('selStatie')
       }
-      
-      ProgSelectat = nrtr[`Prog_${tipdir}_${tipzi}`];
+
+      ProgSelectat = (isVacanta && nrtr[`V_Prog_${tipdir}_${tipzi}`]) || nrtr[`Prog_${tipdir}_${tipzi}`];
       
       const tabelinterv = document.getElementById('tabelint');
       tabelinterv.innerHTML = "";
@@ -545,10 +557,7 @@
     }
 
     setInterval(() => {
-      if (typeof nrtr !== 'undefined' && nrtr) {
-        let ProgSelectat = nrtr[`Prog_${tipdir}_${tipzi}`];
-        liveETAfunc(ProgOffset);
-      }
+      if (typeof nrtr !== 'undefined' && nrtr) { liveETAfunc(ProgOffset); }
     }, 10000);
     
     window.addEventListener('hashchange', traseeMainFunc)

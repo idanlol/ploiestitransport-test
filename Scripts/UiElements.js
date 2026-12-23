@@ -28,9 +28,9 @@ const isHome = window.location.pathname.endsWith('/index.html') ||
 
 let menuHint = isHome ? `<span class="menutext">Meniu</span>` : '';
 
-let TestVerValue = true; 
+let TestVerValue = false; 
 let betaVerValue = true;
-let erudaValue = true;
+let erudaValue = false;
 let acodeSizeFix = false;
 
 if (acodeSizeFix) document.documentElement.style.textSizeAdjust = '125%';

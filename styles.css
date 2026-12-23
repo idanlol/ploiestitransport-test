@@ -156,7 +156,7 @@ body {
   margin: 0px;
 }
 input {
-  font-family: 'Nunito';
+  font-family: 'Nunito', sans-serif;
 }
 a {
   text-decoration: none;
@@ -184,6 +184,7 @@ a {
   background-color: var(--skeltext) !important;
   color: transparent !important;
   border-radius: 999vmin;
+  user-select: none;
 }
 .skelTextInset {
   position: relative;
@@ -284,8 +285,8 @@ a {
   align-content: center;
 }
 .align_center_p {
-  align-items: none;
-  align-content: none;
+  align-items: normal;
+  align-content: normal;
 }
 .text_center {
   text-align: center;
@@ -837,7 +838,9 @@ a {
   background-color: transparent;
   z-index: 11;
   border-radius: 5vw;
+  /*
   box-shadow: 0px 0px 20px -5px var(--menu-bs);
+  */
   gap: 0.7vw;
   padding: 0.7vw;
 }
@@ -968,9 +971,17 @@ a {
   font-size: 1vw;
   color: var(--font-red);
 }
+.traseeHint {
+  color: var(--font-muted);
+}
 .tarifeHint {
   color: var(--font);
   width: 85%;
+}
+.traseeWarn {
+  background: var(--n-red);
+  color: var(--font);
+  box-shadow: none;
 }
 .inp {
   width: 20vw;
@@ -1014,7 +1025,7 @@ a {
 }
 #searchResults {
   overflow: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
   width: 75vw;
   max-height: 20vh;
   padding: 0.5vw;
@@ -1023,7 +1034,7 @@ a {
 }
 #routeStopSearchResults {
   overflow: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
   width: 19vw;
   max-height: 20vh;
   padding: 0.5vw;
@@ -1700,6 +1711,9 @@ a {
   .traseeInfo {
     font-size: 2.2vmin;
     width: 90%;
+  }
+  .traseeWarn {
+    font-size: 2.5vmin;
   }
   .inp {
     width: 60vmin;

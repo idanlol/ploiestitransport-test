@@ -20,6 +20,7 @@
   <div id=deadTopSpace></div>
 
   <div id="statieName" class="width_fitcontent skeleton display_flex justSelf_center mb_7 alignSelf_center"><div class="skeltext">*skeleton filler*</div></div>
+  <div id="schedWarn" class="mb_7 hidden text_center card width75 traseeWarn justSelf_center"></div>
   <div class="contentwrap_statie display_flex flex_col justSelf_center justify_center">
     <div class="display_flex flex_col gap_2 gap_r_5" id=StatieLiveETA>
       <!-- skeleton here -->
@@ -67,7 +68,7 @@
     </div>
   </div>
   <div class="mb_10"></div>
-  <div style="text-align: center;" class="display_flex traseeInfo mb_3 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
+  <div style="text-align: center;" class="display_flex traseeInfo traseeHint mb_3 justSelf_center"><strong>Datele din programul de circulatie au caracter informativ si pot exista abateri. Respectarea programului depinde de conditiile de trafic de pe traseu</strong></div>
   
   <div class="mb_4"></div>
   <div class="display_flex flex_col gap_2">
@@ -108,6 +109,7 @@
     let ListaTraseeInStatie, ProgOffset;
     let tipdir, tipzi;
     let cardMuted = ``;
+    let isVacanta = false
     let isLoadingData = true;
 
     fetch('https://mytp-api.duckdns.org/trasee.json')
@@ -219,12 +221,40 @@
         let getDataAzi = new Date();
         let ziAct = getDataAzi.getDay();
         // console.warn(ziAct);
+
+
+        let presentDay = getDataAzi.getDate();
+        let presentMonth = getDataAzi.getMonth() + 1;
+        let presentYear = getDataAzi.getFullYear();
+        ['ZiProgS', 'ZiProgD'].forEach(z => {
+          let ziProgLoop = z.replace('ZiProg', '');
+          let ziProgNr = (ziProgLoop === 'S') ? 6 : (ziProgLoop === 'D') ? 0 : 1;
+          data[z].forEach(dz => {
+            let [d, m, y] = dz.split('-').map(Number);
+            if (d === presentDay && m === presentMonth && y === presentYear) {
+              ziAct = ziProgNr;
+              document.getElementById('schedWarn').classList.remove('hidden');
+              document.getElementById('schedWarn').innerHTML = `In data de <strong>${d}.${m}.${y}</strong>, traseele din Ploiesti circula dupa programul de <strong>${(ziProgLoop === 'S') ? 'SAMBATA' : 'DUMINICA'}</strong>`;
+            } 
+          })
+        })
         tipzi = (ziAct === 6) ? "S" : (ziAct === 0) ? "D" : "LV";
+        
+        
         if ((tipzi === "S" || tipzi === "D") && !data[`${LTiS.NrTraseu}`][`Prog_${tipdir}_${tipzi}`]) {
           tipzi = "SD";
         }
+
+        // let DataNowFV = new Date(2026, 12, 22);
+        let DataNowFV = new Date();
+        data.ZileVac.forEach(z => {
+          let [zv, lv, av] = z.split('-').map(Number)
+          if (DataNowFV.getDate() === zv && DataNowFV.getMonth()+1 === lv && DataNowFV.getFullYear() === av) {
+            isVacanta = true;
+          }
+        })
         
-        let ProgSelectat = data[`${LTiS.NrTraseu}`][`Prog_${tipdir}_${tipzi}`];
+        let ProgSelectat = (isVacanta && data[LTiS.NrTraseu][`V_Prog_${tipdir}_${tipzi}`]) || data[LTiS.NrTraseu][`Prog_${tipdir}_${tipzi}`];
         // console.error(ProgSelectat);
         
         ProgOffset = {};

@@ -110,6 +110,7 @@
       </svg>`
 
     let azi = new Date();
+    let isVacanta = false;
     let ziSaptamana = azi.getDay(); // 0 = Duminica, 6 = Sambata
     //testing
     //ziSaptamana = 2;
@@ -134,9 +135,16 @@
       fetch ('./JSON/trasee.json')
         .then(response => response.json())
         .then(data => {
+          data.ZileVac.forEach(z => {
+            let [zv, lv, av] = z.split('-').map(Number)
+            if (azi.getDate() === zv && azi.getMonth()+1 === lv && azi.getFullYear() === av) {
+              isVacanta = true;
+            }
+          });
+      
           // 1. Extragem doar liniile de transport (fără metadate)
           const data_onlyTrasee = Object.keys(data).filter(k => 
-            !['IDs', 'HomeTrasee', 'HomeTraseeTramvai', 'HomeTraseeTroleu', 'ZileVac'].includes(k)
+            !['IDs', 'HomeTrasee', 'HomeTraseeTramvai', 'HomeTraseeTroleu', 'ZileVac', 'ZileProgS', 'ZileProgD', 'ZileProgSpecial'].includes(k)
           );
   
           let stopsLinesMap = {};
@@ -663,7 +671,7 @@
             </div>
             <div style="width: 100%" class="display_flex flex_row align_center justify_spacebetween">
               <div class="routeSmallerFont">${r.plecareText}</div>
-              <a href="./traseu.html#${r.linii[0]}.html" class="abtnlink readmore width_fitcontent">Vezi detalii ›</a>
+              <a href="./traseu?id=${r.linii[0]}" class="abtnlink readmore width_fitcontent">Vezi detalii ›</a>
             </div>
           </div>
         `;
@@ -783,11 +791,16 @@
       let sufix = "LV";
       if (ziSaptamana === 0) sufix = "D";
       else if (ziSaptamana === 6) sufix = "S";
-    
-      let sensPrefix = sens === 'StatiiTur' ? 'Prog_T_' : 'Prog_R_';
-      let sensKey = sensPrefix + sufix;
+
       
-      let orarZile = tr[sensKey] || (ziSaptamana !== 0 && ziSaptamana !== 6 ? null : tr[sensPrefix + 'SD']);
+      let sensPrefix = sens === 'StatiiTur' ? 'Prog_T_' : 'Prog_R_';
+
+      const pickProg = (baseKey) => {
+        const vac = tr[`V_${baseKey}`];
+        return (isVacanta && vac && Object.keys(vac).length > 0) ? vac : tr[baseKey];
+      };
+      
+      let orarZile = pickProg(`${sensPrefix}${sufix}`) || (sufix === 'S' || sufix === 'D' ? pickProg(`${sensPrefix}SD`) : null);
       if (!orarZile) return [];
     
       let statiiList = tr[sens];
